@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard | MovieZone</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-header">
+    <div class="user-info">
+      <h1>Hello, {{ username }} 👋</h1>
+      <div class="user-badge {% if user_type == 'premium' %}premium{% else %}basic{% endif %}">
+        {{ user_type|capitalize }} User
+      </div>
+    </div>
+    <p class="subtitle">Your movie collection:</p>
+  </div>
+
+  <div class="movie-grid">
+    {% for movie in [
+      {"title": "Inception", "premium": true},
+      {"title": "Interstellar", "premium": true},
+      {"title": "The Matrix", "premium": true},
+      {"title": "Tenet", "premium": true},
+      {"title": "Avatar", "premium": true},
+      {"title": "Dune", "premium": true},
+      {"title": "Blade Runner 2049", "premium": true},
+      {"title": "The Dark Knight", "premium": true},
+      {"title": "Mad Max: Fury Road", "premium": true},
+      {"title": "John Wick", "premium": true},
+      {"title": "The Batman", "premium": true},
+      {"title": "Everything Everywhere All At Once", "premium": true},
+      {"title": "Parasite", "premium": true},
+      {"title": "Whiplash", "premium": true},
+      {"title": "The Grand Budapest Hotel", "premium": true},
+      
+      {"title": "Finding Nemo", "premium": false},
+      {"title": "The Lion King", "premium": false},
+      {"title": "Shrek", "premium": false},
+      {"title": "Zootopia", "premium": false},
+      {"title": "Toy Story", "premium": false},
+      {"title": "Frozen", "premium": false},
+      {"title": "Moana", "premium": false},
+      {"title": "Coco", "premium": false},
+      {"title": "Ratatouille", "premium": false},
+      {"title": "How to Train Your Dragon", "premium": false},
+      {"title": "Despicable Me", "premium": false},
+      {"title": "The Incredibles", "premium": false},
+      {"title": "Kung Fu Panda", "premium": false},
+      {"title": "Inside Out", "premium": false},
+      {"title": "Up", "premium": false}
+    ] %}
+      <div class="movie-card {% if movie.premium %}premium-movie{% endif %}">
+        <h3>{{ movie.title }}</h3>
+        {% if user_type == "premium" or not movie.premium %}
+          <button class="watch-btn">Watch Now</button>
+        {% else %}
+          <button class="watch-btn disabled" disabled>Upgrade to Watch</button>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="upgrade-prompt {% if user_type == 'basic' %}show{% endif %}">
+    <p>Want to watch all premium movies? <a href="/upgrade" class="upgrade-link">Upgrade your account</a></p>
+  </div>
+</body>
+</html>

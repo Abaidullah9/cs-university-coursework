@@ -1,0 +1,29 @@
+
+
+Enter a String: hello
+String: hello
+Reversed String: olleh
+
+
+Enter size of array: 5
+Enter a number: 7
+Enter a number: 13
+Enter a number: 2
+Enter a number: 99
+Enter a number: 42
+Array: 71329942
+The maximum element is: 99
+
+Enter a number: 5
+Factorial = 120
+
+
+Enter first number: 10
+Enter second number: 20
+Before swap:
+First number: 10
+Second number: 20
+After swap:
+First number: 20
+Second number: 10
+

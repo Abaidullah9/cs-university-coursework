@@ -1,0 +1,34 @@
+Enter first number: 15  
+Enter second number: 5  
+Enter an operator (+,-,*,/): /  
+/  
+Result: 3
+
+Enter first number: 12  
+Enter second number: 8  
+Enter an operator (+,-,*,/): +  
++  
+Result: 20
+
+Enter first number: 10  
+Enter second number: 3  
+Enter an operator (+,-,*,/): -  
+-  
+Result: 7
+
+Enter first number: 6  
+Enter second number: 7  
+Enter an operator (+,-,*,/): *  
+*  
+Result: 42
+
+
+Enter first number: 4  
+Enter second number: 2  
+Enter an operator (+,-,*,/): %  
+%  
+Invalid operator  
+Enter an operator (+,-,*,/): +
++  
+Result: 6
+

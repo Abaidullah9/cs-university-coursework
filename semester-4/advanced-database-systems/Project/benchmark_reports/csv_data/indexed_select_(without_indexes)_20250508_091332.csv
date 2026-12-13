@@ -1,0 +1,5 @@
+Query,Database,Iteration,Min_Time_sec,Max_Time_sec,Avg_Time_sec,Median_Time_sec,Std_Dev_sec,Timestamp
+Indexed SELECT (Without Indexes),sqlserver,1,0.008007,0.008759,0.008383,0.008383,0.000532,2025-05-08T09:13:32.831286
+Indexed SELECT (Without Indexes),postgresql,1,0.002725,0.003723,0.003224,0.003224,0.000706,2025-05-08T09:13:32.831286
+Indexed SELECT (Without Indexes),mongodb,1,0.003814,0.004558,0.004186,0.004186,0.000526,2025-05-08T09:13:32.831286
+Indexed SELECT (Without Indexes),redis,1,0.066518,0.066605,0.066561,0.066561,0.000061,2025-05-08T09:13:32.831286

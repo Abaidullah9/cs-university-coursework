@@ -1,0 +1,19 @@
+create a 2D board of characters that may include uppercase and wildcard cells represented by "?" (which can match any letter)
+and a target word ,determine if the word can be formed by sequentially adjacent cells in the board 
+print the path(row,column)if one exist 
+you are allowed to move in all 8 directions .in a single word formation each cell may only be used once .Before starting the search perform a frequency check ,ensure that the board contains at least as many instances of each letter as required by the target word 
+use dfs to slove and address the problem
+the function should return true if if the word exists and also print successful path ootherwise return false;
+if a cell is a wildcard "?" treat it as matching the current letter in the word
+board=[
+    {'A','?','R','T'},
+    {'N','B','O','L'},
+    {'E','D','L','E'},
+    {'S','Q','A','T'}
+]
+word='ABORT'
+
+output
+path:[(0,0),(0,1),(1,2),(0,2),(0,3)]
+
+don't use any libraries

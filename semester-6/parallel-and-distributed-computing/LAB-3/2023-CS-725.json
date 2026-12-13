@@ -1,0 +1,23 @@
+{
+  "university": "University of Engineering and Technology",
+  "department": "Department of Computer Science",
+  "title": "Lab 3: HDFS and MapReduce Programming",
+  "subtitle": "Parallel and Distributed Computing Lab",
+  "submittedby": [
+    {
+      "name": "Abdul Rahman",
+      "roll": "2023-CS-725"
+    }
+  ],
+  "submittedto": "Noman Munir",
+  "variables": {},
+  "titleTemplate": "university-title",
+  "enableContentPage": false,
+  "tocDepth": 3,
+  "enablePageCredits": false,
+  "moveFootnotesToEnd": false,
+  "footnotesAsComments": false,
+  "enableThatsAllPage": false,
+  "headingNumbering": true,
+  "date": "April 19, 2026"
+}

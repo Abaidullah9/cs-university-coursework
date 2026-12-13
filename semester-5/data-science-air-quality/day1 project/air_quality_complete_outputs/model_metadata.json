@@ -1,0 +1,74 @@
+{
+  "best_regressor": "Ridge",
+  "regression_features": [
+    "SO2",
+    "Humidity",
+    "PM10",
+    "CO",
+    "Wind_Speed",
+    "is_weekend",
+    "O3",
+    "NO2",
+    "Temperature",
+    "month"
+  ],
+  "regression_performance": [
+    {
+      "model": "Ridge",
+      "test_mae": 36.1045322389189,
+      "test_rmse": 41.91342672305199,
+      "test_r2": -0.0022697816012704486
+    },
+    {
+      "model": "LinearRegression",
+      "test_mae": 36.10455890298593,
+      "test_rmse": 41.91345767907738,
+      "test_r2": -0.0022712620958369456
+    },
+    {
+      "model": "GradientBoosting",
+      "test_mae": 36.183752926604896,
+      "test_rmse": 42.1145864360359,
+      "test_r2": -0.011913475139690766
+    },
+    {
+      "model": "RandomForest",
+      "test_mae": 36.324683900000004,
+      "test_rmse": 42.523236609708576,
+      "test_r2": -0.03164653670735573
+    }
+  ],
+  "best_classifier": "LogisticRegression",
+  "classification_features": [
+    "SO2",
+    "Humidity",
+    "PM10",
+    "CO",
+    "Wind_Speed",
+    "is_weekend",
+    "O3",
+    "NO2",
+    "Temperature",
+    "month"
+  ],
+  "class_names": [
+    "Good",
+    "Moderate",
+    "Unhealthy",
+    "Unhealthy for Sensitive"
+  ],
+  "classification_performance": [
+    {
+      "model": "LogisticRegression",
+      "accuracy": 0.6505
+    },
+    {
+      "model": "SVC",
+      "accuracy": 0.6505
+    },
+    {
+      "model": "RandomForest",
+      "accuracy": 0.65
+    }
+  ]
+}

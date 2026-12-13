@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Message Encryption</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="auth-section">
+            <h2>Authentication</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+            <div id="authStatus"></div>
+        </div>
+        
+        <div class="message-section">
+            <h2>Message Encryption/Decryption</h2>
+            <div class="form-group">
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="4"></textarea>
+            </div>
+            <button id="encryptBtn">Encrypt</button>
+            <div class="form-group">
+                <label for="encrypted">Encrypted:</label>
+                <textarea id="encrypted" name="encrypted" rows="4" readonly></textarea>
+            </div>
+            <button id="decryptBtn">Decrypt</button>
+            <div class="form-group">
+                <label for="decrypted">Decrypted:</label>
+                <textarea id="decrypted" name="decrypted" rows="4" readonly></textarea>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            
+            fetch('/login', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                const statusDiv = document.getElementById('authStatus');
+                if (data.success) {
+                    statusDiv.textContent = 'Login successful!';
+                    statusDiv.style.color = 'green';
+                } else {
+                    statusDiv.textContent = data.message;
+                    statusDiv.style.color = 'red';
+                }
+            });
+        });
+
+        document.getElementById('encryptBtn').addEventListener('click', function() {
+            const message = document.getElementById('message').value;
+            
+            fetch('/encrypt', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `message=${encodeURIComponent(message)}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('encrypted').value = data.encrypted;
+                } else {
+                    alert(data.message);
+                }
+            });
+        });
+
+        document.getElementById('decryptBtn').addEventListener('click', function() {
+            const encrypted = document.getElementById('encrypted').value;
+            
+            fetch('/decrypt', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `encrypted=${encodeURIComponent(encrypted)}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('decrypted').value = data.decrypted;
+                } else {
+                    alert(data.message);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+Model,Accuracy
+Logistic Regression,0.991
+Decision Tree,0.9995
+Random Forest,0.9995
+Support Vector Machine,0.956
+K-Nearest Neighbors,0.6665
+Naive Bayes,0.993

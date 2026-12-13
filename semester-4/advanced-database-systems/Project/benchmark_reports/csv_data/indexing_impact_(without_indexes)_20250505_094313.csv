@@ -1,0 +1,5 @@
+Query,Database,Iteration,Min_Time_sec,Max_Time_sec,Avg_Time_sec,Median_Time_sec,Std_Dev_sec,Timestamp
+Indexing Impact (Without Indexes),sqlserver,1,0.015161,0.017363,0.016262,0.016262,0.001557,2025-05-05T09:43:13.671832
+Indexing Impact (Without Indexes),postgresql,1,0.002090,0.002254,0.002172,0.002172,0.000116,2025-05-05T09:43:13.671832
+Indexing Impact (Without Indexes),mongodb,1,0.002701,0.003670,0.003185,0.003185,0.000685,2025-05-05T09:43:13.671832
+Indexing Impact (Without Indexes),redis,1,0.061839,0.064752,0.063296,0.063296,0.002060,2025-05-05T09:43:13.671832

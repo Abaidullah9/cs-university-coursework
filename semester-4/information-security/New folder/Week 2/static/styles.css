@@ -1,0 +1,204 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  /* Login Page Styles */
+  .login-body {
+    background: linear-gradient(to right, #667eea, #764ba2);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .login-card {
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: 15px;
+    width: 350px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  
+  .login-card h2 {
+    margin-bottom: 10px;
+  }
+  
+  .subtitle {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 20px;
+  }
+  
+  .login-card input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+  
+  .login-card button {
+    width: 100%;
+    padding: 12px;
+    background-color: #5e60ce;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  .login-card button:hover {
+    background-color: #4ea8de;
+  }
+  
+  /* Dashboard Page Styles */
+  .dashboard-body {
+    background: #f0f2f5;
+    padding: 2rem;
+  }
+  
+  .dashboard-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 20px;
+  }
+  
+  .dashboard-header::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #5e60ce, transparent);
+  }
+  
+  .user-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  
+  .user-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .user-badge.premium {
+    background-color: #ffd700;
+    color: #8b4513;
+    box-shadow: 0 2px 5px rgba(255, 215, 0, 0.3);
+  }
+  
+  .user-badge.basic {
+    background-color: #e0e0e0;
+    color: #555;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  .movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2rem;  /* Increased the gap to create more space between cards */
+    padding: 0 2rem;
+  }
+  .movie-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  
+  .movie-card:hover {
+    transform: scale(1.05);
+    background-color: #e0e7ff;
+  }
+  
+  .movie-card h3 {
+    margin-bottom: 1rem;
+    flex-grow: 1;
+  }
+  
+  .watch-btn {
+    padding: 10px 20px;
+    background-color: #5e60ce;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: auto;
+    width: 100%;
+  }
+  
+  .watch-btn:hover {
+    background-color: #4ea8de;
+  }
+  
+  .watch-btn.disabled {
+    background-color: #cccccc !important;
+    color: #666666 !important;
+    cursor: not-allowed !important;
+  }
+  
+  .watch-btn.disabled:hover {
+    background-color: #cccccc !important;
+  }
+  
+  .movie-card.premium-movie {
+    position: relative;
+    border: 2px solid #ffd700;
+  }
+  
+  .movie-card.premium-movie::after {
+    content: "PREMIUM";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #ffd700;
+    color: #8b4513;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: bold;
+  }
+  
+  .upgrade-prompt {
+    text-align: center;
+    margin-top: 30px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+  }
+  
+  .upgrade-link {
+    color: #5e60ce;
+    font-weight: bold;
+    text-decoration: none;
+  }
+  
+  .upgrade-link:hover {
+    text-decoration: underline;
+  }

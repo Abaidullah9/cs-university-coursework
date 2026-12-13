@@ -1,0 +1,7 @@
+A hotel booking system uses MVCC to manage room reservations with overlapping transactions.
+
+Transaction T1: A user books 2 rooms, reducing available rooms from 10 to 8.
+
+Transaction T2: At the same time, a maintenance request blocks 3 rooms for repairs, intending to reduce available rooms from 10 to 7.
+
+MVCC Handling: MVCC allows T1 to commit first, setting rooms to 8. T2 works on the initial state and commits to 7 rooms, preventing overbooking or underbooking.

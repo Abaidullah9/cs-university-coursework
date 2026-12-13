@@ -1,0 +1,130 @@
+
+----------------------------------------
+Scheduling Algorithm: First Come First Serve (FCFS)
+----------------------------------------
+PID	AT	BT	CT	WT	TAT
+1	0	15	15	0	15
+2	1	18	33	14	32
+3	2	20	53	31	51
+4	3	17	70	50	67
+
+Average Waiting Time    : 23.75
+Average Turnaround Time : 41.25
+
+----------------------------------------
+Scheduling Algorithm: Shortest Job First (SJF)
+----------------------------------------
+PID	AT	BT	CT	WT	TAT
+1	0	15	15	0	15
+2	1	18	50	31	49
+3	2	20	70	48	68
+4	3	17	32	12	29
+
+Average Waiting Time    : 22.75
+Average Turnaround Time : 40.25
+
+Time Quantum: 2
+
+----------------------------------------
+Scheduling Algorithm: Round Robin (RR)
+----------------------------------------
+PID	AT	BT	CT	WT	TAT
+1	0	15	57	42	57
+2	1	18	65	46	64
+3	2	20	70	48	68
+4	3	17	68	48	65
+
+Average Waiting Time    : 46.00
+Average Turnaround Time : 63.50
+
+Time Quantum: 4
+
+----------------------------------------
+Scheduling Algorithm: Round Robin (RR)
+----------------------------------------
+PID	AT	BT	CT	WT	TAT
+1	0	15	51	36	51
+2	1	18	65	46	64
+3	2	20	69	47	67
+4	3	17	70	50	67
+
+Average Waiting Time    : 44.75
+Average Turnaround Time : 62.25
+
+Time Quantum: 6
+
+----------------------------------------
+Scheduling Algorithm: Round Robin (RR)
+----------------------------------------
+PID	AT	BT	CT	WT	TAT
+1	0	15	51	36	51
+2	1	18	57	38	56
+3	2	20	70	48	68
+4	3	17	68	48	65
+
+Average Waiting Time    : 42.50
+Average Turnaround Time : 60.00
+
+----------------------------------------
+Scheduling Algorithm: Priority Scheduling (Non-Preemptive)
+----------------------------------------
+PID	AT	BT	CT	WT	TAT
+1	0	15	15	0	15
+2	1	18	33	14	32
+3	2	20	70	48	68
+4	3	17	50	30	47
+
+Average Waiting Time    : 23.00
+Average Turnaround Time : 40.50
+
+Multi-Level Queue Scheduling
+
+Time Quantum: 2
+
+----------------------------------------
+Scheduling Algorithm: Round Robin (RR)
+----------------------------------------
+PID	AT	BT	CT	WT	TAT
+1	0	15	29	14	29
+2	1	18	33	14	32
+
+Average Waiting Time    : 14.00
+Average Turnaround Time : 30.50
+
+----------------------------------------
+Scheduling Algorithm: First Come First Serve (FCFS)
+----------------------------------------
+PID	AT	BT	CT	WT	TAT
+3	2	20	22	0	20
+4	3	17	39	19	36
+
+Average Waiting Time    : 9.50
+Average Turnaround Time : 28.00
+
+----------------------------------------
+Scheduling Algorithm: Multi-Level Queue (MLQ) Scheduling
+----------------------------------------
+PID	AT	BT	CT	WT	TAT
+1	0	15	29	14	29
+2	1	18	33	14	32
+3	2	20	22	0	20
+4	3	17	39	19	36
+
+Average Waiting Time    : 11.75
+Average Turnaround Time : 29.25
+
+Multi-Level Feedback Queue Scheduling
+
+----------------------------------------
+Scheduling Algorithm: Multi-Level Feedback Queue (MLFQ)
+----------------------------------------
+PID	AT	BT	CT	WT	TAT
+1	0	15	66	51	66
+2	1	18	70	51	69
+3	2	20	60	38	58
+4	3	17	65	45	62
+
+Average Waiting Time    : 46.25
+Average Turnaround Time : 63.75
+
+All algorithms executed for inputs/s4.txt. Output saved in outputs/s4o.txt

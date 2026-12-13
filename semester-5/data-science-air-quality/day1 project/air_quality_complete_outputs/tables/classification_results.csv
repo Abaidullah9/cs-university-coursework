@@ -1,0 +1,4 @@
+model,accuracy
+LogisticRegression,0.6505
+SVC,0.6505
+RandomForest,0.65

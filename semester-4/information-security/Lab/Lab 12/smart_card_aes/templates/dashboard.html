@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Smart Card AES</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <h1>Welcome, {{ session.username }}</h1>
+      <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+    </div>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <div class="card">
+      <h2>AES Encryption/Decryption</h2>
+      <form method="POST">
+        <label>Message to Encrypt</label>
+        <textarea name="message" rows="3" placeholder="Enter message"></textarea>
+        <button type="submit" name="action" value="encrypt">Encrypt</button>
+      </form>
+
+      {% if encrypted_msg %}
+        <label>Encrypted Message</label>
+        <div class="result-box">{{ encrypted_msg }}</div>
+        <form method="POST">
+          <input type="hidden" name="encrypted" value="{{ encrypted_msg }}">
+          <button type="submit" name="action" value="decrypt">Decrypt</button>
+        </form>
+      {% endif %}
+
+      {% if decrypted_msg %}
+        <label>Decrypted Message</label>
+        <div class="result-box">{{ decrypted_msg }}</div>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,793 @@
+----------------- TASK 1 -----------------------
+
+INCLUDE Irvine32.inc
+INCLUDELIB Irvine32.lib
+.386
+.model flat, stdcall
+.stack 4096
+ExitProcess PROTO, dwExitCode:DWORD
+.data
+     s1 byte "Orignal String: ", 0
+     s2 byte "Reversed String: ", 0
+     s3 byte "Enter a String: ", 0
+     s4 byte 255 DUP (0)
+     s4_length DWORD 0
+.code
+reverse PROC
+    push ebp
+    mov ebp, esp
+    mov ecx,[ebp + 8]
+    mov esi,[ebp + 12]
+    L1:
+    movzx eax,byte ptr [esi]
+    push eax
+    add esi,1
+    loop L1
+    mov ecx,[ebp + 8]
+    mov esi,[ebp + 12]
+    L2:
+    pop eax
+    mov [esi],al
+    add esi,1
+    loop L2
+    mov esp,ebp
+    pop ebp
+    ret 8
+reverse ENDP
+
+main PROC
+    mov edx, OFFSET s3
+    call writestring
+    mov edx, OFFSET s4
+    mov ecx, 255
+    call readstring
+    mov s4_length,eax
+    call crlf
+    mov edx,OFFSET s1
+    call writestring
+    mov edx,OFFSET s4
+    call writestring
+    push offset s4
+    push s4_length
+    call reverse
+    call crlf
+    mov edx,OFFSET s2
+    call writestring
+    mov edx,OFFSET s4
+    call writestring
+INVOKE ExitProcess, 0
+main ENDP
+end main
+
+----------------- TASK 2 -----------------------
+
+INCLUDE Irvine32.inc
+INCLUDELIB Irvine32.lib
+.386
+.model flat, stdcall
+.stack 4096
+.data
+    s1 byte "Enter size of array: ", 0
+    s2 byte "Enter a number: ", 0
+    s3 byte "Array: ", 0
+    s4 byte "The maximum element is: ", 0
+    n dword ?
+    arr dword 255 DUP(?)
+.code
+max_arr PROC
+    push ebp
+    mov ebp, esp
+    mov esi,[ebp+8]
+    mov ecx,[ebp+12]
+    mov eax,[esi]
+    L3:
+    cmp eax,[esi+4]
+    jnb L4
+    mov eax,[esi +4]
+    L4:
+    add esi,4
+    loop L3
+    mov esp,ebp
+    pop ebp
+    ret 8
+max_arr ENDP
+
+
+main PROC
+    mov edx,offset s1
+    call writestring
+    call readint
+    mov n,eax
+    mov ecx,n
+    mov esi,offset arr
+    mov edx,offset s2
+    L1:
+    call writestring
+    call readint
+    mov [esi],eax
+    add esi,4
+    loop L1
+
+    ;output array{
+    mov ecx,n
+    mov esi,offset arr
+    mov edx,offset s3
+    call writestring
+    L2:
+    mov eax,[esi]
+    call writedec
+    add esi,4
+    loop L2
+    ;}output array
+    
+    push n
+    push offset arr
+    call max_arr
+    mov edx,offset s4
+    call crlf
+    call writestring
+    call writedec
+main ENDP
+end main
+
+
+
+----------------- TASK 3 -----------------------
+
+INCLUDE Irvine32.inc
+INCLUDELIB Irvine32.lib
+.386
+.model flat, stdcall
+.stack 4096
+.data
+    s1 byte "Enter a number: ", 0
+    s2 byte "Factorial = ", 0
+    n dword ?
+.code
+factorial PROC
+    push ebp
+    mov ebp, esp
+    mov ebx, [ebp + 8]
+    cmp ebx, 1
+    jb end_factorial
+    mul ecx
+    dec ebx
+    inc ecx
+    push ebx
+    call factorial
+    end_factorial:    
+    mov esp, ebp
+    pop ebp
+    ret 4
+factorial ENDP
+
+main PROC
+    mov edx,offset s1
+    call writestring
+    call readint
+    mov n,eax
+    mov eax,1
+    mov ecx, 1
+    push n
+    call factorial
+    mov edx,offset s2
+    call writestring
+    call writedec
+main ENDP
+end main
+
+
+----------------- TASK 4 -----------------------
+
+INCLUDE Irvine32.inc
+INCLUDELIB Irvine32.lib
+.386
+.model flat, stdcall
+.stack 4096
+.data    
+    s1 byte "Enter first number: ", 0
+    s2 byte "Enter second number: ", 0
+    s3 byte "Before swap: ", 0
+    s4 byte "After swap: ", 0
+    s5 byte "First number: ", 0
+    s6 byte "Second number: ", 0
+    n1 dword ?
+    n2 dword ?
+.code
+swap PROC
+    push ebp
+    mov ebp, esp
+    mov eax, [ebp + 12]
+    mov ecx, [ebp + 8]
+    mov n1,ecx
+    mov n2,eax
+    mov esp, ebp
+    pop ebp
+    ret 8
+swap ENDP
+main PROC
+    mov edx,offset s1
+    call writestring
+    call readint
+    mov n1,eax
+    mov edx,offset s2
+    call writestring
+    call readint
+    mov n2,eax
+    mov edx,offset s3
+    call writestring
+    call crlf
+
+    mov edx,offset s5
+    call writestring
+    mov eax,n1
+    call writedec
+    call crlf
+    mov edx,offset s6
+    call writestring
+    mov eax,n2
+    call writedec
+    call crlf
+
+    push n1
+    push n2
+    call swap
+
+    mov edx,offset s4
+    call writestring
+    call crlf
+    mov edx,offset s5
+    call writestring
+    mov eax,n1
+    call writedec
+    call crlf
+    mov edx,offset s6
+    call writestring
+    mov eax,n2
+    call writedec
+main ENDP
+END main
+
+
+----------------- TASK 5 -----------------------
+
+INCLUDE Irvine32.inc
+INCLUDELIB Irvine32.lib
+.386
+.model flat, stdcall
+.stack 4096
+.data    
+    t1 byte "Number is : ", 0
+    s1 byte "Enter first number: ", 0
+    s2 byte "Enter second number: ", 0
+    s3 byte "Enter an operator (+,-,*,/): ",0
+    s4 byte "Invalid operator", 0
+    s5 byte "Result: ", 0
+    op byte 0
+    n1 dword ?
+    n2 dword ?
+.code
+add_function PROC
+    push ebp
+    mov ebp, esp
+    mov eax, [ebp + 8]
+    add eax, [ebp + 12]
+    mov esp,ebp
+    pop ebp
+    ret 8
+add_function ENDP
+sub_function PROC
+    push ebp
+    mov ebp, esp
+    mov eax, [ebp + 8]
+    sub eax, [ebp + 12]
+    pop ebp
+    ret 8
+sub_function ENDP
+mul_function PROC
+    push ebp
+    mov ebp, esp    
+    mov eax, [ebp + 8]
+    imul eax,[ebp + 12]
+    pop ebp
+    ret 8
+mul_function ENDP
+div_function PROC
+    push ebp
+    mov ebp, esp
+    mov eax, [ebp + 8]
+    cdq                 ; Sign-extend EAX into EDX:EAX
+    mov ebx, [ebp + 12]
+    idiv ebx            ; EAX = EAX/EBX, EDX = EAX % EBX
+    pop ebp
+    ret 8
+div_function ENDP
+main PROC
+    mov edx,offset s1
+    call writestring
+    call readint
+    mov n1,eax
+    mov edx,offset s2
+    call writestring
+    call readint
+    mov n2,eax
+    operator_input:    
+    mov edx,offset s3
+    call writestring
+    call readchar
+    call writechar
+    mov op,al
+    cmp op,'+'
+    je add_call
+    cmp op,'-'
+    je sub_call
+    cmp op,'*'
+    je mul_call
+    cmp op,'/'
+    je div_call
+    call crlf
+    mov edx,offset s4
+    call writestring
+    call crlf
+    jmp operator_input
+    add_call:
+    push n2
+    push n1
+    call add_function
+    jmp ending
+    sub_call:
+    push n2
+    push n1
+    call sub_function
+    jmp ending
+    mul_call:
+    push n2
+    push n1
+    call mul_function
+    jmp ending
+    div_call:
+    push n2
+    push n1
+    call div_function
+    ending:
+    call crlf
+    mov edx,offset s5
+    call writestring
+    call writeint
+main ENDP
+END main
+
+
+----------------- TASK 6 -----------------------
+
+INCLUDE Irvine32.inc
+INCLUDELIB Irvine32.lib
+.386
+.model flat, stdcall
+.stack 4096
+ExitProcess PROTO, dwExitCode:DWORD
+.data
+     s1 byte "Orignal String: ", 0
+     s2 byte "Reversed String: ", 0
+     s3 byte "Enter a String: ", 0
+     s4 byte "This string is palindrome.", 0
+     s5 byte "This string is not palindrome.", 0
+     s6 byte 255 DUP (0)
+     s6_length DWORD 0
+.code
+palindrome PROC String:ptr byte, length_of_string:DWORD
+LOCAL Reversed[255]:BYTE
+    mov ecx,length_of_string
+    mov esi,String
+    L1:
+    movzx eax,byte ptr [esi]
+    push eax
+    add esi,1
+    loop L1
+    mov ecx,length_of_string
+    LEA esi,Reversed
+    L2:
+    pop eax
+    mov [esi],al
+    add esi,1
+    loop L2
+    mov ecx,length_of_string
+    mov esi,String
+    LEA edi,Reversed
+    L3:
+    movzx eax,byte ptr [esi]
+    movzx ebx,byte ptr [edi]
+    cmp al,bl
+    jne else_case
+    add esi,1
+    add edi,1
+    loop L3
+    mov edx,offset s4
+    call WriteString
+    call Crlf
+    jmp end_case
+    else_case:    
+    mov edx,offset s5
+    call WriteString
+    call Crlf
+    end_case:
+    mov edx,offset s1
+    call WriteString
+    call Crlf
+    mov edx,String
+    call writestring
+    call Crlf
+    mov edx,offset s2
+    call WriteString
+    call Crlf
+    LEA edx,Reversed
+    call writestring
+    ret 
+palindrome ENDP
+
+main PROC
+    mov edx, OFFSET s3
+    call writestring
+    mov edx, OFFSET s6
+    mov ecx, 255
+    call readstring
+    mov s6_length,eax
+    call crlf
+    INVOKE palindrome, OFFSET s6, s6_length
+INVOKE ExitProcess, 0
+main ENDP
+end main
+
+
+----------------- TASK 7 -----------------------
+
+
+INCLUDE Irvine32.inc
+INCLUDELIB Irvine32.lib
+.386
+.model flat, stdcall
+.stack 4096
+ExitProcess PROTO, dwExitCode:DWORD
+.data
+     s1 byte "Enter n for two NxN matrices: ", 0
+     s2 byte "Enter elements of first matrix: ", 0
+     s3 byte "Enter elements of second matrix: ", 0
+     s4 byte "First matrix: ", 0
+     s5 byte "Second matrix: ", 0
+     s6 byte "Sum matrix: ", 0
+     N DWORD ?
+     M1 DWORD 1024 dup(?)
+     M2 DWORD 1024 dup(?)
+     M3 DWORD 1024 dup(?)
+
+.code
+Matrix_addition proc Mat1:ptr DWORD, Mat2:ptr DWORD, num:DWORD
+local sum[1024]:DWORD
+mov ecx,num
+mov esi,Mat1
+mov edi,Mat2
+LEA edx,sum
+L3:
+mov eax,[esi]
+add eax,[edi]
+mov [edx],eax
+add esi,4
+add edi,4
+add edx,4
+loop L3
+
+mov ecx,num
+mov esi,Mat1
+mov edx,offset s4
+call writestring
+L4:
+mov al,09h
+call writechar
+mov eax,[esi]
+call writedec
+add esi,4
+loop L4
+call crlf
+
+mov ecx,num
+mov esi,Mat2
+mov edx,offset s5
+call writestring
+L5:
+mov al,09h
+call writechar
+mov eax,[esi]
+call writedec
+add esi,4
+loop L5
+call crlf
+
+mov ecx,num
+LEA esi,sum
+mov edx,offset s6
+call writestring
+L6:
+mov al,09h
+call writechar
+mov eax,[esi]
+call writedec
+add esi,4
+loop L6
+call crlf
+ret
+Matrix_addition endp
+
+
+main PROC
+    mov edx, OFFSET s1
+    call writestring
+    call readint
+    mul eax
+    mov N,eax 
+    mov ecx, N
+    mov esi, OFFSET M1
+    mov edx, OFFSET s2
+    call writestring
+    call crlf
+    L1:
+    call readint
+    mov [esi], eax
+    add esi, 4
+    loop L1
+    mov ecx, N
+    mov esi, OFFSET M2
+    mov edx, OFFSET s3
+    call writestring
+    call crlf
+    L2:
+    call readint
+    mov [esi], eax
+    add esi, 4
+    loop L2
+    INVOKE Matrix_addition, OFFSET M1, OFFSET M2, N
+
+INVOKE ExitProcess, 0
+main ENDP
+end main
+
+
+----------------- TASK 8 -----------------------
+
+INCLUDE Irvine32.inc
+INCLUDELIB Irvine32.lib
+.386
+.model flat, stdcall
+.stack 4096
+ExitProcess PROTO, dwExitCode:DWORD
+.data
+     s1 byte "Enter n for the size of array: ", 0
+     s2 byte "Enter elements of array: ", 0
+     s3 byte "Orignal array: ", 0
+     s4 byte "Sorted array: ", 0
+     N DWORD ?
+     arr DWORD 1024 dup(?)
+
+.code
+bubble_sort proc arr1:ptr DWORD, num:DWORD
+local temp:DWORD
+
+mov ecx,num
+mov esi,arr1
+mov edx,offset s3
+call writestring
+L5:
+mov al,09h
+call writechar
+mov eax,[esi]
+call writedec
+add esi,4
+loop L5
+call crlf
+
+mov ecx,num
+mov esi,arr1
+L3:
+push ecx
+mov ecx,num
+mov esi,arr1
+dec ecx
+    L4:
+    mov eax,[esi]
+    mov ebx,[esi+4]
+    cmp eax,ebx
+    jna J1
+    mov [esi + 4],eax
+    mov [esi],ebx
+    J1:
+    add esi,4
+    loop L4
+pop ecx
+loop L3
+
+mov ecx,num
+mov esi,arr1
+mov edx,offset s4
+call writestring
+L6:
+mov al,09h
+call writechar
+mov eax,[esi]
+call writedec
+add esi,4
+loop L6
+call crlf
+ret
+bubble_sort endp
+
+
+main PROC
+    mov edx, OFFSET s1
+    call writestring
+    call readint
+    mov N,eax 
+    mov ecx, N
+    mov esi, OFFSET arr
+    mov edx, OFFSET s2
+    call writestring
+    call crlf
+    L1:
+    call readint
+    mov [esi], eax
+    add esi, 4
+    loop L1
+
+
+    INVOKE bubble_sort, OFFSET arr, N
+
+INVOKE ExitProcess, 0
+main ENDP
+end main
+
+
+----------------- TASK 9 -----------------------
+
+INCLUDE Irvine32.inc
+INCLUDELIB Irvine32.lib
+.386
+.model flat, stdcall
+.stack 4096
+ExitProcess PROTO, dwExitCode:DWORD
+
+.data
+    s1 BYTE "Enter n: ", 0
+    s2 BYTE "Fibonacci(n) = ", 0
+    n DWORD ?   
+
+.code
+
+fibonacci PROC num: DWORD
+    LOCAL f1: DWORD, f2: DWORD  
+
+    cmp num, 0
+    je case_0
+    cmp num, 1
+    je case_1
+
+    mov eax, num
+    dec eax
+    INVOKE fibonacci, eax
+    mov f1, eax  
+
+    mov eax, num
+    sub eax, 2
+    INVOKE fibonacci, eax
+    mov f2, eax  
+
+    add eax, f1  
+    ret
+
+case_0:
+    mov eax, 0
+    ret
+
+case_1:
+    mov eax, 1
+    ret
+fibonacci ENDP
+
+main PROC
+    mov edx, OFFSET s1
+    call writestring
+    call readint   
+    mov n, eax   
+
+    INVOKE fibonacci, n 
+    call crlf
+
+    mov edx, OFFSET s2
+    call writestring
+    call writedec 
+    call crlf
+
+    INVOKE ExitProcess, 0
+main ENDP
+end main
+
+
+----------------- TASK 10 -----------------------
+
+
+INCLUDE Irvine32.inc
+INCLUDELIB Irvine32.lib
+.386
+.model flat, stdcall
+.stack 4096
+ExitProcess PROTO, dwExitCode:DWORD
+
+.data
+    s1 BYTE "Choose (1: C to F, 2: F to C): ", 0
+    s2 BYTE "Enter temp: ", 0
+    s3 BYTE "Converted temp = ", 0
+    opt DWORD ?
+    t DWORD ?
+
+.code
+
+c_to_f PROC temp: DWORD
+    LOCAL r: DWORD
+
+    mov eax, temp
+    mov ebx, 9
+    mul ebx        
+    mov ebx, 5
+    div ebx        
+    add eax, 32    
+    mov r, eax  
+    mov eax, r
+    ret
+c_to_f ENDP
+
+f_to_c PROC temp: DWORD
+    LOCAL r: DWORD
+
+    mov eax, temp
+    sub eax, 32    
+    mov ebx, 5
+    mul ebx        
+    mov ebx, 9
+    div ebx        
+    mov r, eax  
+    mov eax, r
+    ret
+f_to_c ENDP
+
+main PROC
+    mov edx, OFFSET s1
+    call writestring
+    call readint   
+    mov opt, eax  
+
+    mov edx, OFFSET s2
+    call writestring
+    call readint   
+    mov t, eax    
+
+    cmp opt, 1
+    je conv1
+    cmp opt, 2
+    je conv2
+    jmp exit_prog
+
+conv1:
+    INVOKE c_to_f, t
+    jmp show_res
+
+conv2:
+    INVOKE f_to_c, t
+
+show_res:
+    call crlf
+    mov edx, OFFSET s3
+    call writestring
+    call writedec
+    call crlf
+
+exit_prog:
+    INVOKE ExitProcess, 0
+main ENDP
+end main

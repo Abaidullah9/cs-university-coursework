@@ -1,0 +1,5 @@
+Query,Database,Iteration,Min_Time_sec,Max_Time_sec,Avg_Time_sec,Median_Time_sec,Std_Dev_sec,Timestamp
+Aggregation Query,sqlserver,1,0.017787,0.054857,0.036322,0.036322,0.026212,2025-05-05T09:41:14.022962
+Aggregation Query,postgresql,1,0.005439,0.010467,0.007953,0.007953,0.003555,2025-05-05T09:41:14.022962
+Aggregation Query,mongodb,1,0.017849,0.019721,0.018785,0.018785,0.001323,2025-05-05T09:41:14.022962
+Aggregation Query,redis,1,2.083274,2.129860,2.106567,2.106567,0.032942,2025-05-05T09:41:14.022962

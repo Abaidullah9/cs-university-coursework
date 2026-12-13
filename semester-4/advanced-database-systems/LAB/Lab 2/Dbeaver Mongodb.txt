@@ -1,0 +1,3 @@
+URL:  jdbc:mongodb://atlas-sql-678ddd839f33bf06efab16a9-m8cgv.a.query.mongodb.net/sample_mflix?ssl=true&authSource=admin
+
+Port: 27017

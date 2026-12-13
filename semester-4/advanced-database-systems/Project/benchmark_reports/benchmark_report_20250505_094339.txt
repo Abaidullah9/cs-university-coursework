@@ -1,0 +1,113 @@
+================================================================================
+                           DATABASE BENCHMARK REPORT
+                           
+Generated: 2025-05-05 09:43:39.763407
+================================================================================
+
+PERFORMANCE SUMMARY
+--------------------------------------------------------------------------------
+
+OVERALL PERFORMANCE (AVERAGE ACROSS ALL QUERIES):
+
+Database        Avg Time (s)    Min Time (s)    Max Time (s)   
+------------------------------------------------------------
+postgresql      0.003281        0.001864        0.007953       
+sqlserver       0.017463        0.005007        0.042053       
+mongodb         0.027195        0.002864        0.142782       
+redis           0.320968        0.001525        2.106567       
+
+CRUD OPERATION ANALYSIS
+--------------------------------------------------------------------------------
+
+Operation            Database        Avg Time (s)    Min Time (s)    Max Time (s)   
+--------------------------------------------------------------------------------
+Simple SELECT        sqlserver       0.041169        0.041169        0.041169       
+Simple SELECT        postgresql      0.003586        0.003586        0.003586       
+Simple SELECT        mongodb         0.004184        0.004184        0.004184       
+Simple SELECT        redis           0.072254        0.072254        0.072254       
+INSERT Operation     sqlserver       0.011993        0.011993        0.011993       
+INSERT Operation     postgresql      0.003184        0.003184        0.003184       
+INSERT Operation     mongodb         0.002971        0.002971        0.002971       
+INSERT Operation     redis           0.018514        0.018514        0.018514       
+SELECT Operation     sqlserver       0.005007        0.005007        0.005007       
+SELECT Operation     postgresql      0.001918        0.001918        0.001918       
+SELECT Operation     mongodb         0.003630        0.003630        0.003630       
+SELECT Operation     redis           0.054743        0.054743        0.054743       
+UPDATE Operation     sqlserver       0.042053        0.042053        0.042053       
+UPDATE Operation     postgresql      0.004038        0.004038        0.004038       
+UPDATE Operation     mongodb         0.002864        0.002864        0.002864       
+UPDATE Operation     redis           0.001723        0.001723        0.001723       
+DELETE Operation     sqlserver       0.010262        0.010262        0.010262       
+DELETE Operation     postgresql      0.004244        0.004244        0.004244       
+DELETE Operation     mongodb         0.004360        0.004360        0.004360       
+DELETE Operation     redis           0.001525        0.001525        0.001525       
+Indexed SELECT (With Indexes) sqlserver       0.013395        0.013395        0.013395       
+Indexed SELECT (With Indexes) postgresql      0.002049        0.002049        0.002049       
+Indexed SELECT (With Indexes) mongodb         0.004111        0.004111        0.004111       
+Indexed SELECT (With Indexes) redis           0.062213        0.062213        0.062213       
+Indexed SELECT (Without Indexes) sqlserver       0.008175        0.008175        0.008175       
+Indexed SELECT (Without Indexes) postgresql      0.002143        0.002143        0.002143       
+Indexed SELECT (Without Indexes) mongodb         0.003033        0.003033        0.003033       
+Indexed SELECT (Without Indexes) redis           0.063735        0.063735        0.063735       
+Parallel SELECT      sqlserver       0.014325        0.014325        0.014325       
+Parallel SELECT      postgresql      0.003349        0.003349        0.003349       
+Parallel SELECT      mongodb         0.004663        0.004663        0.004663       
+Parallel SELECT      redis           0.048897        0.048897        0.048897       
+Parallel INSERT      sqlserver       0.013853        0.013853        0.013853       
+Parallel INSERT      postgresql      0.003320        0.003320        0.003320       
+Parallel INSERT      mongodb         0.002953        0.002953        0.002953       
+Parallel INSERT      redis           0.001621        0.001621        0.001621       
+Parallel UPDATE      sqlserver       0.011771        0.011771        0.011771       
+Parallel UPDATE      postgresql      0.003350        0.003350        0.003350       
+Parallel UPDATE      mongodb         0.003966        0.003966        0.003966       
+Parallel UPDATE      redis           0.002998        0.002998        0.002998       
+
+INDEXING IMPACT ANALYSIS
+--------------------------------------------------------------------------------
+
+Indexing Impact:
+Database        With Indexes    Without Indexes Improvement    
+------------------------------------------------------------
+sqlserver       0.013077        0.016262        19.59          %
+postgresql      0.001864        0.002172        14.20          %
+mongodb         0.003073        0.003185        3.53           %
+redis           0.047882        0.063296        24.35          %
+
+Indexed SELECT:
+Database        With Indexes    Without Indexes Improvement    
+------------------------------------------------------------
+sqlserver       0.013395        0.008175        -63.85         %
+postgresql      0.002049        0.002143        4.37           %
+mongodb         0.004111        0.003033        -35.52         %
+redis           0.062213        0.063735        2.39           %
+
+Indexed JOIN:
+Database        With Indexes    Without Indexes Improvement    
+------------------------------------------------------------
+sqlserver       0.012528        0.012056        -3.92          %
+postgresql      0.002558        0.002340        -9.31          %
+mongodb         0.090001        0.098023        8.18           %
+redis           0.317186        0.316245        -0.30          %
+
+RECOMMENDATIONS
+--------------------------------------------------------------------------------
+
+* Overall fastest database: postgresql (average 0.003281 seconds)
+
+* Best database per CRUD operation:
+  - Simple SELECT: postgresql (0.003586 sec)
+  - INSERT Operation: mongodb (0.002971 sec)
+  - SELECT Operation: postgresql (0.001918 sec)
+  - UPDATE Operation: redis (0.001723 sec)
+  - DELETE Operation: redis (0.001525 sec)
+  - Indexed SELECT (With Indexes): postgresql (0.002049 sec)
+  - Indexed SELECT (Without Indexes): postgresql (0.002143 sec)
+  - Parallel SELECT: postgresql (0.003349 sec)
+  - Parallel INSERT: redis (0.001621 sec)
+  - Parallel UPDATE: redis (0.002998 sec)
+
+* Indexing recommendations:
+  - Indexing Impact: Average improvement with indexes: 15.42%
+  - Indexed SELECT: Average improvement with indexes: -23.15%
+  - Indexed JOIN: Average improvement with indexes: -1.33%
+

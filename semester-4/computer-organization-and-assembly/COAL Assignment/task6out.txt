@@ -1,0 +1,16 @@
+Enter a String: madam
+
+This string is palindrome.
+Orignal String:
+madam
+Reversed String:
+madam
+
+
+Enter a String: hello
+
+This string is not palindrome.
+Orignal String:
+hello
+Reversed String:
+olleh
