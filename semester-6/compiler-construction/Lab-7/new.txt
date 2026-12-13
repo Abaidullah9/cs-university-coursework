@@ -1,0 +1,15 @@
+need a mini compiler in cppthat reads source code using double buffering ,perform lexical analysis using regular expression ,manages a symbol table,validates synttax using regular grammar and evaluates expression 
+requirements
+input file handling
+implement user input source code reading using double buffering
+one buffer loads data while the other processes
+lexical analysisuse regular expression to identify tokens
+tokens include keywords,identifiers,operators,numbers
+generate a token stream
+symbol table
+store identifiers with type and value
+update values during execution
+hadle duplicate entries
+regular expression and grammar
+define token patterns using regex
+deine grammar rules for assignment and expressions

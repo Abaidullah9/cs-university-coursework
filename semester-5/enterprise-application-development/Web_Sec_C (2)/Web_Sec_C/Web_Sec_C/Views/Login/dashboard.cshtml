@@ -1,0 +1,79 @@
+﻿<html>
+
+<head>
+	<style>
+		table {
+		  font-family: arial, sans-serif;
+		  border-collapse: collapse;
+		  width: 100%;
+		}
+
+		td, th {
+		  border: 1px solid #dddddd;
+		  text-align: left;
+		  padding: 8px;
+		}
+
+		tr:nth-child(even) {
+		  background-color: #dddddd;
+		}
+	</style>
+</head>
+<body>
+
+<h1>dashboard</h1>
+<a href="/login/logout">Logout me</a>
+<form method="post" asp-controller="login" asp-action="addperson">
+	<label>Enter Name</label>
+	<input type="text" name="n"/>
+
+		<label>Enter Age</label>
+	<input type="text" name="a"/>
+
+		<label>Enter Salary</label>
+	<input type="text" name="s"/>
+
+
+		<input type="Submit" value="Add person"/>
+
+
+</form>
+	<table>
+		<tr>
+			<th>Name</th>
+			<th>Age</th>
+			<th>Salary</th>
+			<th>Edit</th>
+			<th>Delete</th>
+		</tr>
+
+		@{
+			foreach(var p in Model)
+			{
+				<tr>
+					<td>@p.Name</td>
+					<td>@p.Age</td>
+					<td>@p.Salary</td>
+					<td><a href="/login/editview?id=@p.PkId">Edit</a></td>
+					<td><a href="/login/delete_person?id=@p.PkId">Delete</a></td>
+
+				</tr>
+				
+			}
+
+		}
+		
+	</table>
+
+	@{
+
+		int num = Convert.ToInt32( ViewData["danish"]);
+		for(int i = 0; i< num; i++)
+		{
+			<h2>danish @i </h2>
+		}
+	}
+
+</body>
+
+</html>

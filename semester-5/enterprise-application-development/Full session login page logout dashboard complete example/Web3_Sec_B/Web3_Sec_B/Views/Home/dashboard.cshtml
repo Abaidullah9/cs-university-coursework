@@ -1,0 +1,68 @@
+﻿<html>
+
+<head>
+    <style>
+        table {
+          font-family: arial, sans-serif;
+          border-collapse: collapse;
+          width: 100%;
+        }
+
+        td, th {
+          border: 1px solid #dddddd;
+          text-align: left;
+          padding: 8px;
+        }
+
+        tr:nth-child(even) {
+          background-color: #dddddd;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>dashboard</h1>
+<h2> <a href="/home/logout">logout</a></h2>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Edit</th>
+
+            <th>Delete</th>
+        </tr>
+
+        @{
+
+            foreach(var st_obj in Model)
+            {
+                <tr>
+                    <td>@st_obj.Name</td>
+                    <td>@st_obj.Age</td>
+                    <td><a href="#">Edit</a></td>
+
+                    <td><a href="#">Delete</a></td>
+                </tr>
+            }
+        }
+
+       
+        
+    </table>
+
+
+   @*  @{
+        //int num = ViewBag.danish;
+
+        //int num = Convert.ToInt32( ViewData["uet"]);
+
+        int num = Model;
+        for(int i = 0; i<num; i++)
+        {
+            <h1>danish @i</h1>
+        }
+    } *@
+</body>
+</html>

@@ -1,0 +1,130 @@
+﻿<html>
+
+
+<head>
+    <style>
+        table {
+          font-family: arial, sans-serif;
+          border-collapse: collapse;
+          width: 100%;
+        }
+
+        td, th {
+          border: 1px solid #dddddd;
+          text-align: left;
+          padding: 8px;
+        }
+
+        tr:nth-child(even) {
+          background-color: #dddddd;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>dashboard</h1>
+    <a href="/login/logout">Logout</a>
+
+    <form asp-controller="login" asp-action="addperson" method="post">
+
+        <label>Enter Name</label>
+        <input type="text" name="n"/>
+        
+        <label>Enter Age</label>
+
+        <input type="text" name="a" />
+
+        <label>Enter Salary</label>
+
+        <input type="text" name="s" />
+
+        <input type="submit" value="Add person"/>
+
+    </form>
+
+
+    <table id="myTable">
+        <thead>
+
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Salary</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+
+        </thead>
+
+        <tbody id="myBody">
+
+            @{
+                foreach (var obj in Model)
+                {
+                    <tr id="@obj.PkId">
+                        <td>@obj.Name</td>
+                        <td>@obj.Age</td>
+                        <td>@obj.Salary</td>
+                        <td><a href="/login/edit_page?id=@obj.PkId">Edit</a></td>
+
+                        <td><button onclick="danish(@obj.PkId)">Delete</button></td>
+
+                    </tr>
+                }
+            }
+        </tbody>
+        
+
+        
+        
+    </table>
+
+    <script>
+
+
+
+
+        async function danish(rowId) {
+
+            // Call delete API
+            const response = await fetch(`/Login/deleteAPI?id=${rowId}`, {
+               method: "DELETE"
+            });
+
+            // If server returned success (HTTP 200–299)
+            if (response.ok) {
+                // Get the table
+                const table = document.getElementById("myBody");
+                //alert("danish");
+                // Get the row
+                const row = document.getElementById(rowId);
+
+                // Remove row from table
+                if (table && row) {
+                    table.removeChild(row);
+                }
+            }
+           
+        }
+    </script>
+
+
+ @*    @{
+        //int num = ViewBag.danish;
+
+        //int num = Convert.ToInt32( ViewData["uet"]);
+
+       
+
+        for(int i =0; i< Model.Count; i++)
+        {
+            <h2>danish  @i</h2>
+        }
+    } *@
+
+
+</body>
+
+</html>

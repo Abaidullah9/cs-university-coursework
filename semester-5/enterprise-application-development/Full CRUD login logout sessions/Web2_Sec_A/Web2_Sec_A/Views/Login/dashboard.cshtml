@@ -1,0 +1,79 @@
+﻿<html>
+
+
+    <head>
+    <style>
+        table {
+          font-family: arial, sans-serif;
+          border-collapse: collapse;
+          width: 100%;
+        }
+
+        td, th {
+          border: 1px solid #dddddd;
+          text-align: left;
+          padding: 8px;
+        }
+
+        tr:nth-child(even) {
+          background-color: #dddddd;
+        }
+    </style>
+
+    </head>
+
+    <body>
+
+
+        <h1>My dashbord</h1>
+        <a href="/login/logout">Logout me</a>
+
+        <form method="post" action="/login/addEmp">
+
+            <label>Enter Name</label>
+            <input type="text" name="n"/>
+
+        <label>Enter Age</label>
+            <input type="text" name="a"/>
+
+        <label>Enter Salary</label>
+            <input type="text" name="s"/>
+
+
+        <input type="submit" value="Add EMP" />
+        </form>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Edit</th>
+            <th>Delete</th>
+
+        </tr>
+
+        @{
+            foreach(var emp in Model)
+            {
+                <tr>
+                    <td>@emp.StrName</td>
+                    <td>@emp.IntAge</td>
+                    <td><a href="/login/editemp?pkid=@emp.PkEmpid">Edit</a></td>
+
+                    <td><a href="/login/deleteemp?pkid=@emp.PkEmpid">Delete</a></td>
+                </tr>
+                
+            }
+
+        }
+
+      
+        
+    </table>
+
+
+  
+
+    </body>
+
+</html>

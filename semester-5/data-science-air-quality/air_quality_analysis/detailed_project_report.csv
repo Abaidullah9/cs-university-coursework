@@ -1,0 +1,2 @@
+Project,Date,Total_Samples,Features_Processed,Country_Highest_AQI,Highest_AQI_Value,Best_Model,Best_Accuracy,KMeans_Silhouette,Worst_Season,Correlation_PM25_PM10,K-Nearest Neighbors_Accuracy,Naive Bayes_Accuracy,Random Forest_Accuracy,Logistic Regression_Accuracy,Support Vector Machine_Accuracy,AQI_Unhealthy,AQI_Moderate,AQI_Hazardous,AQI_Good
+Air Quality Analysis,2025-12-27,10000,11,UAE,80.01369230769231,Random Forest,0.9995,0.06640922155214742,Winter,0.011353402500209522,0.6665,0.993,0.9995,0.991,0.956,2802,2733,2388,2077

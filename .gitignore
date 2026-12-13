@@ -1,0 +1,44 @@
+# Build & IDE outputs
+bin/
+obj/
+.vs/
+*.user
+*.suo
+packages/
+TestResults/
+Debug/
+Release/
+
+# Python
+__pycache__/
+.venv/
+venv/
+*.pyc
+
+# Node.js
+node_modules/
+dist/
+
+# C / C++ binaries
+*.exe
+*.o
+*.obj
+*.out
+
+# Databases, secrets, logs
+*.mdf
+*.ldf
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.log
+.DS_Store
+Thumbs.db
+client_secret*.json
+token.json
+credentials.json

@@ -1,0 +1,7 @@
+Model,Score,Score_Type
+K-Nearest Neighbors,0.6665,Accuracy
+Naive Bayes,0.993,Accuracy
+Random Forest,0.9995,Accuracy
+Logistic Regression,0.991,Accuracy
+Support Vector Machine,0.956,Accuracy
+K-Means,0.06640922155214742,Silhouette_Score

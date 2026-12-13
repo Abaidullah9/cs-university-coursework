@@ -1,0 +1,15 @@
+﻿<form method="post" asp-controller="login" asp-action="edit_person">
+	<label>Enter Name</label>
+	<input type="text" name="n" value="@Model.Name"/>
+
+	<label>Enter Age</label>
+	<input type="text" name="a" value="@Model.Age"/>
+
+	<label>Enter Salary</label>
+	<input type="text" name="s" value="@Model.Salary" />
+
+
+	<input type="Submit" value="Edit Person" />
+
+
+</form>

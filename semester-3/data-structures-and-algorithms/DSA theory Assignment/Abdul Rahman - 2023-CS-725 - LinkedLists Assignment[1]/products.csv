@@ -1,0 +1,23 @@
+id,name,price,quantity
+1,Wifi Router,100,10
+2,USB Drive,10,100
+3,Keyboard,20,50
+4,Mouse,5,100
+5,Monitor,200,5
+6,Printer,50,10
+7,Speaker,20,10
+8,Headphone,15,20
+9,Webcam,25,10
+10,External Hard Drive,80,10
+11,Smartphone,200,10
+12,Tablet,150,10
+13,Laptop,500,10
+14,Desktop,400,10
+15,Server,1000,5
+16,Switch,150,5
+17,Access Point,100,5
+18,Modem,50,5
+19,Hub,20,5
+20,Network Attached Storage,150,5
+21,Power Supply,50,10
+22,Graphics Card,200,10

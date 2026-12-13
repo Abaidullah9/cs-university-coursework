@@ -1,0 +1,24 @@
+﻿.danish {
+    background-color: red;
+    color: yellow;
+    font-family: 'Times New Roman';
+    padding: 30px;
+}
+
+
+h1 {
+    background-color: forestgreen;
+    color: yellow;
+    font-family: 'Times New Roman';
+    padding: 30px;
+}
+
+
+
+
+#myh1 {
+    background-color: sandybrown;
+    color: yellow;
+    font-family: 'Times New Roman';
+    padding: 30px;
+}

@@ -1,0 +1,35 @@
+JMP: Unconditional jump to a specified destination.
+
+JA / JNBE: Jump if above / Jump if not below or equal.
+
+JAE / JNB / JNC: Jump if above or equal / Jump if not below / Jump if no carry.
+
+JB / JC / JNAE: Jump if below / Jump if carry / Jump if not above or equal.
+
+JBE / JNA: Jump if below or equal / Jump if not above.
+
+JG / JNLE: Jump if greater / Jump if not less than or equal.
+
+JGE / JNL: Jump if greater than or equal / Jump if not less than.
+
+JL / JNGE: Jump if less than / Jump if not greater than or equal.
+
+JLE / JNG: Jump if less than or equal / Jump if not greater.
+
+JE / JZ: Jump if equal / Jump if zero.
+
+JNE / JNZ: Jump if not equal / Jump if not zero.
+
+JS: Jump if signed / Jump if negative.
+
+JNS: Jump if not signed / Jump if positive.
+
+JP / JPE: Jump if parity / Jump if parity even.
+
+JNP / JPO: Jump if no parity / Jump if parity odd.
+
+JO: Jump if overflow.
+
+JNO: Jump if no overflow.
+
+JCXZ: Jump if the CX register is zero.

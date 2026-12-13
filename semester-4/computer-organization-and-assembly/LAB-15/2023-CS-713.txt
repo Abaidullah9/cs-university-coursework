@@ -1,0 +1,212 @@
+
+;----------------task 1
+.model small
+.stack 100h
+
+.data
+    message db 'Hello, world','$'
+
+.code
+main PROC
+    mov ax, @data
+    mov ds, ax
+    mov dx, OFFSET message
+    mov ah, 09h
+    int 21h
+
+    mov ah, 4Ch
+    int 21h
+main ENDP
+
+END main
+
+
+;-----------------task 2
+
+.model small
+.stack 100h
+
+.data
+    msg1 db 'Enter first string: $'
+    msg2 db 13, 10, 'Enter second string: $'
+    resultMsg db 13, 10, 'Concatenated string: $'
+    str1 db 50 dup('$')
+    str2 db 50 dup('$')
+    input1 db 51, ?, 50 dup(?)
+    input2 db 51, ?, 50 dup(?)
+
+.code
+main:
+    mov ax, @data
+    mov ds, ax
+
+    mov ah, 09h
+    lea dx, msg1
+    int 21h
+
+    lea dx, input1
+    mov ah, 0Ah
+    int 21h
+
+    lea si, input1 + 2
+    lea di, str1
+    mov cl, input1+1
+    xor ch, ch
+copy_input1:
+    mov al, [si]
+    mov [di], al
+    inc si
+    inc di
+    loop copy_input1
+    mov byte ptr [di], '$'
+
+    mov ah, 09h
+    lea dx, msg2
+    int 21h
+
+    lea dx, input2
+    mov ah, 0Ah
+    int 21h
+
+    lea di, str1
+find_end:
+    cmp byte ptr [di], '$'
+    je found_end
+    inc di
+    jmp find_end
+found_end:
+
+    lea si, input2 + 2
+    mov cl, input2+1
+    xor ch, ch
+copy_input2:
+    mov al, [si]
+    mov [di], al
+    inc si
+    inc di
+    loop copy_input2
+    mov byte ptr [di], '$'
+
+    mov ah, 09h
+    lea dx, resultMsg
+    int 21h
+
+    mov ah, 09h
+    lea dx, str1
+    int 21h
+
+    mov ah, 4Ch
+    int 21h
+end main
+
+
+
+
+;----------------------LAB INT 21 PRACTICE TASK 
+
+
+;----task 1 "display character"
+mov ah, 02h
+mov dl, 'A'
+int 21h
+
+;---task 2 "read character with echo and display"
+mov ah, 01h
+int 21h
+mov dl, al
+mov ah, 02h
+int 21h
+
+;---task 3 "read string"
+.data
+buffer db 100, ?, 100 dup(?)
+
+.code
+mov dx, offset buffer
+mov ah, 0Ah
+int 21h
+
+;---task 4 "write string"
+.data
+msg db "Hello, world!$"
+
+.code
+mov dx, offset msg
+mov ah, 09h
+int 21h
+
+;---task 5 "terminate program"
+mov ah, 4Ch
+mov al, 0
+int 21h
+
+;---task 6 "get system time"
+mov ah, 2Ch
+int 21h
+
+;---task 7 "get system date and display day"
+mov ah, 2Ah
+int 21h
+
+mov dl, dl
+add dl, 30h
+mov ah, 02h
+int 21h
+
+;---task 8 "create file"
+.data
+filename db "file.txt", 0
+
+.code
+mov ah, 3Ch
+mov cx, 0
+lea dx, filename
+int 21h
+
+;---task 9 "open file"
+mov ah, 3Dh
+mov al, 0
+lea dx, filename
+int 21h
+
+;---task 10 "read from file"
+mov ah, 3Fh
+mov bx, filehandle
+mov cx, 20
+lea dx, buffer
+int 21h
+
+;---task 11 "write to file"
+mov ah, 40h
+mov bx, filehandle
+mov cx, msglen
+lea dx, message
+int 21h
+
+;---task 12 "delete file"
+mov ah, 41h
+lea dx, filename
+int 21h
+
+;---task 13 "find first file"
+mov ah, 4Eh
+lea dx, filename
+int 21h
+
+;---task 14 "find next file"
+mov ah, 4Fh
+int 21h
+
+;---task 15 "get DTA"
+mov ah, 1Ah
+int 21h
+
+
+
+
+
+
+
+
+
+

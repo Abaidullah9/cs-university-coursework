@@ -1,0 +1,95 @@
+﻿<Window Background="Chartreuse" x:Class="WPF_Sec_A.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPF_Sec_A"
+        mc:Ignorable="d"
+        Title="home" Height="400" Width="800">
+
+    
+
+
+    <DockPanel LastChildFill="False" Background="AliceBlue">
+
+        <Menu DockPanel.Dock="Top">
+
+            <MenuItem Header="Item 1"></MenuItem>
+
+            <MenuItem Header="Item 1"></MenuItem>
+
+            <MenuItem Header="Item 1"></MenuItem>
+
+            <MenuItem Header="Item 1"></MenuItem>
+        </Menu>
+        
+        <Label DockPanel.Dock="Top" Background="Brown"    Content="Enter USer Name"></Label>
+        <Label DockPanel.Dock="Bottom" Background="Brown"    Content="Enter USer Name"></Label>
+        <Label DockPanel.Dock="Left" Background="Brown"    Content="Enter USer Name"></Label>
+        <Label DockPanel.Dock="Right" Background="Brown"    Content="Enter USer Name"></Label>
+
+
+        <Grid DockPanel.Dock="Bottom"   ShowGridLines="True" Background="LightYellow">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition></ColumnDefinition>
+
+            <ColumnDefinition></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition></RowDefinition>
+
+            <RowDefinition></RowDefinition>
+
+            <RowDefinition></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0" FontSize="20" Background="BlueViolet"  Content="Enter username"></Label>
+        <TextBox Grid.Row="0" Grid.Column="1" Background="Yellow"></TextBox>
+
+        <Label Grid.Row="1" Grid.Column="0" Background="BlueViolet" Content="Enter username" FontSize="20"></Label>
+
+
+        <TextBox Grid.Row="1" Grid.Column="1" FontSize="20" Background="Yellow"></TextBox>
+
+        <Button Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" FontSize="20" Background="Brown" Content="Login"></Button>
+
+
+
+
+
+    </Grid>
+
+
+        <WrapPanel DockPanel.Dock="top">
+            <Button Content="my name is danish"></Button>
+
+            <Button Content="my name is danish"></Button>
+
+            <Button Content="my name is danish"></Button>
+
+            <Button Content="my name is danish"></Button>
+
+            <Button Content="my name is danish"></Button>
+
+            <Button Content="my name is danish"></Button>
+
+
+
+            <Button Content="my name is danish"></Button>
+            <Button Content="my name is danish"></Button>
+            <Button Content="my name is danish"></Button>
+
+        </WrapPanel>
+    </DockPanel>
+
+
+
+    <!--<StackPanel  Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+    <Label Height="30" Background="red">Enter username</Label>
+    <TextBox Height="30" Width="100" Background="GreenYellow" Margin="20,0,0,0"></TextBox>
+    <Button Height="30" Content="Login" Margin="20,0,0,0"></Button>
+</StackPanel>-->
+
+</Window>

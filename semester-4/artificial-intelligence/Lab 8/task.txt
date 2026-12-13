@@ -1,0 +1,5 @@
+# we are making a bst from given preorder traversal
+#requirements:
+# post order traversal for the bst reconstruction
+# display the process of reconstruction and the final bst
+# display the original tree using the inorder traversal

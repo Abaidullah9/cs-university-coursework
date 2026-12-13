@@ -1,0 +1,465 @@
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ starthadoop
+Starting namenodes on [localhost]
+Starting datanodes
+Starting secondary namenodes [WIN-PKQH49CGNU0]
+Starting resourcemanager
+Starting nodemanagers
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ jps
+9031 Jps
+8647 NodeManager
+7930 NameNode
+8045 DataNode
+8286 SecondaryNameNode
+8527 ResourceManager
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ dd if=/dev/zero of=large_file.txt bs=1M count=200
+200+0 records in
+200+0 records out
+209715200 bytes (210 MB, 200 MiB) copied, 4.88257 s, 43.0 MB/s
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ dd if=/dev/zero of=small_file.txt bs=1M count=50
+50+0 records in
+50+0 records out
+52428800 bytes (52 MB, 50 MiB) copied, 1.40085 s, 37.4 MB/s
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ ls -lh large_file.txt small_file.txt
+-rwxrwxrwx 1 abaid abaid 200M Apr 19  2026 large_file.txt
+-rwxrwxrwx 1 abaid abaid  50M Apr 19  2026 small_file.txt
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ hdfs dfs -mkdir -p /user/hadoop/week3/input
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ hdfs dfs -put large_file.txt /user/hadoop/week3/input/
+
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ 
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ hdfs dfs -put small_file.txt /user/hadoop/week3/input/
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ hdfs dfs -ls /user/hadoop/week3/input/
+Found 2 items
+-rw-r--r--   1 abaid supergroup  209715200 2026-04-19 16:10 /user/hadoop/week3/input/large_file.txt
+-rw-r--r--   1 abaid supergroup   52428800 2026-04-19 16:11 /user/hadoop/week3/input/small_file.txt
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ hdfs fsck /user/hadoop/week3/input/large_file.txt -files -blocks -locations
+Connecting to namenode via http://localhost:9870/fsck?ugi=abaid&files=1&blocks=1&locations=1&path=%2Fuser%2Fhadoop%2Fweek3%2Finput%2Flarge_file.txt
+FSCK started by abaid (auth:SIMPLE) from /127.0.0.1 for path /user/hadoop/week3/input/large_file.txt at Sun Apr 19 16:11:53 PKT 2026
+
+/user/hadoop/week3/input/large_file.txt 209715200 bytes, replicated: replication=1, 2 block(s):  OK
+0. BP-440899282-127.0.1.1-1776594598062:blk_1073741825_1001 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-f198423a-a482-4ade-9e57-b2a6c9a919f6,DISK]]   
+1. BP-440899282-127.0.1.1-1776594598062:blk_1073741826_1002 len=75497472 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-f198423a-a482-4ade-9e57-b2a6c9a919f6,DISK]]    
+
+
+Status: HEALTHY
+ Number of data-nodes:  1
+ Number of racks:               1
+ Total dirs:                    0
+ Total symlinks:                0
+
+Replicated Blocks:
+ Total size:    209715200 B
+ Total files:   1
+ Total blocks (validated):      2 (avg. block size 104857600 B)
+ Minimally replicated blocks:   2 (100.0 %)
+ Over-replicated blocks:        0 (0.0 %)
+ Under-replicated blocks:       0 (0.0 %)
+ Mis-replicated blocks:         0 (0.0 %)
+ Default replication factor:    1
+ Average block replication:     1.0
+ Missing blocks:                0
+ Corrupt blocks:                0
+ Missing replicas:              0 (0.0 %)
+ Blocks queued for replication: 0
+
+Erasure Coded Block Groups:
+ Total size:    0 B
+ Total files:   0
+ Total block groups (validated):        0
+ Minimally erasure-coded block groups:  0
+ Over-erasure-coded block groups:       0
+ Missing blocks:                0
+ Corrupt blocks:                0
+ Missing replicas:              0 (0.0 %)
+ Blocks queued for replication: 0
+
+Erasure Coded Block Groups:
+ Total size:    0 B
+ Total files:   0
+ Total block groups (validated):        0
+ Minimally erasure-coded block groups:  0
+ Over-erasure-coded block groups:       0
+
+Erasure Coded Block Groups:
+ Total size:    0 B
+ Total files:   0
+ Total block groups (validated):        0
+ Minimally erasure-coded block groups:  0
+ Over-erasure-coded block groups:       0
+Erasure Coded Block Groups:
+ Total size:    0 B
+ Total files:   0
+ Total block groups (validated):        0
+ Minimally erasure-coded block groups:  0
+ Over-erasure-coded block groups:       0
+ Total size:    0 B
+ Total files:   0
+ Total block groups (validated):        0
+ Minimally erasure-coded block groups:  0
+ Over-erasure-coded block groups:       0
+ Total block groups (validated):        0
+ Minimally erasure-coded block groups:  0
+ Over-erasure-coded block groups:       0
+ Minimally erasure-coded block groups:  0
+ Over-erasure-coded block groups:       0
+ Under-erasure-coded block groups:      0
+ Over-erasure-coded block groups:       0
+ Under-erasure-coded block groups:      0
+ Under-erasure-coded block groups:      0
+ Unsatisfactory placement block groups: 0
+ Average block group size:      0.0
+ Missing block groups:          0
+ Unsatisfactory placement block groups: 0
+ Average block group size:      0.0
+ Missing block groups:          0
+ Corrupt block groups:          0
+ Missing block groups:          0
+ Corrupt block groups:          0
+ Corrupt block groups:          0
+ Missing internal blocks:       0
+ Blocks queued for replication: 0
+ Missing internal blocks:       0
+ Blocks queued for replication: 0
+FSCK ended at Sun Apr 19 16:11:53 PKT 2026 in 60 milliseconds
+FSCK ended at Sun Apr 19 16:11:53 PKT 2026 in 60 milliseconds
+
+
+
+The filesystem under path '/user/hadoop/week3/input/large_file.txt' is HEALTHY
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ hdfs fsck /user/hadoop/week3/input/large_file.txt -files -blocks | grep "BP-" | wc -l
+Connecting to namenode via http://localhost:9870/fsck?ugi=abaid&files=1&blocks=1&path=%2Fuser%2Fhadoop%2Fweek3%2Finput%2Flarge_file.txt
+2
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ nano generate_sales.py
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ python3 generate_sales.py > sales_data.csv
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ wc -l sales_data.csv
+100001 sales_data.csv
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ hdfs dfs -put sales_data.csv /user/hadoop/week3/input/
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ nano sequential_process.py
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ chmod +x sequential_process.py
+python3 sequential_process.py
+
+Sequential Processing Results:
+Central: $257,108,939
+East: $257,999,319
+North: $257,614,352
+South: $256,510,619
+West: $256,570,750
+
+Sequential processing took: 0.47 seconds
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ nano sales_mapper.py
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ nano sales_reducer.py
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ chmod +x sales_mapper.py sales_reducer.py
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ hadoop jar $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-*.jar \
+  -input /user/hadoop/week3/input/sales_data.csv \
+  -output /user/hadoop/week3/output \
+  -mapper sales_mapper.py \
+  -reducer sales_reducer.py \
+  -file sales_mapper.py \
+  -file sales_reducer.py \
+  -numReduceTasks 2
+2026-04-19 16:15:56,310 WARN streaming.StreamJob: -file option is deprecated, please use generic option -files instead.
+packageJobJar: [sales_mapper.py, sales_reducer.py, /tmp/hadoop-unjar1002200787558842516/] [] /tmp/streamjob6430474447941558858.jar tmpDir=null
+2026-04-19 16:15:58,153 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at localhost/127.0.0.1:8032
+2026-04-19 16:15:58,751 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at localhost/127.0.0.1:8032
+2026-04-19 16:16:01,203 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/abaid/.staging/job_1776596846487_0001
+2026-04-19 16:16:02,742 INFO mapred.FileInputFormat: Total input files to process : 1
+2026-04-19 16:16:04,898 INFO mapreduce.JobSubmitter: number of splits:2
+2026-04-19 16:16:09,484 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1776596846487_0001
+2026-04-19 16:16:09,484 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-04-19 16:16:09,925 INFO conf.Configuration: resource-types.xml not found
+2026-04-19 16:16:09,925 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-04-19 16:17:10,225 INFO impl.YarnClientImpl: Submitted application application_1776596846487_0001
+2026-04-19 16:16:11,839 INFO mapreduce.Job: The url to track the job: http://WIN-PKQH49CGNU0.localdomain:8088/proxy/application_1776596846487_0001/
+2026-04-19 16:16:11,842 INFO mapreduce.Job: Running job: job_1776596846487_0001
+2026-04-19 16:16:25,141 INFO mapreduce.Job: Job job_1776596846487_0001 running in uber mode : false
+2026-04-19 16:16:25,144 INFO mapreduce.Job:  map 0% reduce 0%
+2026-04-19 16:16:25,183 INFO mapreduce.Job: Job job_1776596846487_0001 failed with state FAILED due to: Application application_1776596846487_0001 failed 2 times due to AM Container for appattempt_1776596846487_0001_000002 exited with  exitCode: 1
+Failing this attempt.Diagnostics: [2026-04-19 16:16:25.037]Exception from container-launch.
+Container id: container_1776596846487_0001_02_000001
+Exit code: 1
+
+[2026-04-19 16:16:25.044]Container exited with a non-zero exit code 1. Error file: prelaunch.err.
+Last 4096 bytes of prelaunch.err :
+Last 4096 bytes of stderr :
+Error: Could not find or load main class org.apache.hadoop.mapreduce.v2.app.MRAppMaster
+
+Please check whether your <HADOOP_HOME>/etc/hadoop/mapred-site.xml contains the below configuration:
+<property>
+  <name>yarn.app.mapreduce.am.env</name>
+  <value>HADOOP_MAPRED_HOME=${full path of your hadoop distribution directory}</value>
+</property>
+<property>
+  <name>mapreduce.map.env</name>
+  <value>HADOOP_MAPRED_HOME=${full path of your hadoop distribution directory}</value>
+</property>
+<property>
+  <name>mapreduce.reduce.env</name>
+  <value>HADOOP_MAPRED_HOME=${full path of your hadoop distribution directory}</value>
+</property>
+
+[2026-04-19 16:16:25.045]Container exited with a non-zero exit code 1. Error file: prelaunch.err.
+Last 4096 bytes of prelaunch.err :
+Last 4096 bytes of stderr :
+Error: Could not find or load main class org.apache.hadoop.mapreduce.v2.app.MRAppMaster
+
+Please check whether your <HADOOP_HOME>/etc/hadoop/mapred-site.xml contains the below configuration:
+<property>
+  <name>yarn.app.mapreduce.am.env</name>
+  <value>HADOOP_MAPRED_HOME=${full path of your hadoop distribution directory}</value>
+</property>
+<property>
+  <name>mapreduce.map.env</name>
+  <value>HADOOP_MAPRED_HOME=${full path of your hadoop distribution directory}</value>
+</property>
+<property>
+  <name>mapreduce.reduce.env</name>
+  <value>HADOOP_MAPRED_HOME=${full path of your hadoop distribution directory}</value>
+</property>
+
+For more detailed output, check the application tracking page: http://WIN-PKQH49CGNU0.localdomain:8088/cluster/app/application_1776596846487_0001 Then click on links to logs of each attempt.
+. Failing the application.
+2026-04-19 16:16:25,224 INFO mapreduce.Job: Counters: 0
+2026-04-19 16:16:25,224 ERROR streaming.StreamJob: Job not successful!
+Streaming Command Failed!
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ nano $HADOOP_HOME/etc/hadoop/mapred-site.xml
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ hadoop classpath
+/home/abaid/hadoop/etc/hadoop:/home/abaid/hadoop/share/hadoop/common/lib/*:/home/abaid/hadoop/share/hadoop/common/*:/home/abaid/hadoop/share/hadoop/hdfs:/home/abaid/hadoop/share/hadoop/hdfs/lib/*:/home/abaid/hadoop/share/hadoop/hdfs/*:/home/abaid/hadoop/share/hadoop/mapreduce/*:/home/abaid/hadoop/share/hadoop/yarn:/home/abaid/hadoop/share/hadoop/yarn/lib/*:/home/abaid/hadoop/share/hadoop/yarn/*
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ nano $HADOOP_HOME/etc/hadoop/yarn-site.xml
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ nano /home/abaid/hadoop/etc/hadoop/mapred-site.xml
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ nano /home/abaid/hadoop/etc/hadoop/yarn-site.xml
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ nano /home/abaid/hadoop/etc/hadoop/yarn-site.xml
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ hdfs dfs -rm -r /user/hadoop/week3/output
+rm: `/user/hadoop/week3/output': No such file or directory
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ hadoop jar /home/abaid/hadoop/share/hadoop/tools/lib/hadoop-streaming-*.jar \
+  -input /user/hadoop/week3/input/sales_data_2GB.csv \
+  -output /user/hadoop/week3/output \
+  -mapper sales_mapper.py \
+  -reducer sales_reducer.py \
+  -file sales_mapper.py \
+  -file sales_reducer.py \
+  -numReduceTasks 4
+2026-04-19 16:24:18,649 WARN streaming.StreamJob: -file option is deprecated, please use generic option -files instead.
+packageJobJar: [sales_mapper.py, sales_reducer.py, /tmp/hadoop-unjar2549989695746338952/] [] /tmp/streamjob2751423702237107950.jar tmpDir=null
+2026-04-19 16:24:20,340 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at localhost/127.0.0.1:8032
+2026-04-19 16:24:20,737 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at localhost/127.0.0.1:8032
+2026-04-19 16:24:21,219 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/abaid/.staging/job_1776596846487_0002
+2026-04-19 16:24:22,196 INFO mapreduce.JobSubmitter: Cleaning up the staging area /tmp/hadoop-yarn/staging/abaid/.staging/job_1776596846487_0002
+2026-04-19 16:24:22,310 ERROR streaming.StreamJob: Error Launching job : Input path does not exist: hdfs://localhost:9000/user/hadoop/week3/input/sales_data_2GB.csv
+Streaming Command Failed!
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ hadoop jar $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-*.jar \
+  -input /user/hadoop/week3/input/sales_data.csv \
+  -output /user/hadoop/week3/output \
+  -mapper sales_mapper.py \
+  -reducer sales_reducer.py \
+  -file sales_mapper.py \
+  -file sales_reducer.py \
+  -numReduceTasks 2
+2026-04-19 16:24:36,881 WARN streaming.StreamJob: -file option is deprecated, please use generic option -files instead.
+
+packageJobJar: [sales_mapper.py, sales_reducer.py, /tmp/hadoop-unjar3206732770010258811/] [] /tmp/streamjob1827480100373763046.jar tmpDir=null
+2026-04-19 16:24:38,656 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at localhost/127.0.0.1:8032
+2026-04-19 16:24:39,047 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at localhost/127.0.0.1:8032
+2026-04-19 16:24:39,441 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/abaid/.staging/job_1776596846487_0003
+2026-04-19 16:24:40,306 INFO mapred.FileInputFormat: Total input files to process : 1
+2026-04-19 16:24:40,435 INFO mapreduce.JobSubmitter: number of splits:2
+2026-04-19 16:24:41,069 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1776596846487_0003
+2026-04-19 16:24:41,069 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-04-19 16:24:41,469 INFO conf.Configuration: resource-types.xml not found
+2026-04-19 16:24:41,470 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-04-19 16:24:41,801 INFO impl.YarnClientImpl: Submitted application application_1776596846487_0003
+2026-04-19 16:24:41,979 INFO mapreduce.Job: The url to track the job: http://WIN-PKQH49CGNU0.localdomain:8088/proxy/application_1776596846487_0003/
+2026-04-19 16:24:41,983 INFO mapreduce.Job: Running job: job_1776596846487_0003
+2026-04-19 16:25:00,104 INFO mapreduce.Job: Job job_1776596846487_0003 running in uber mode : false
+2026-04-19 16:25:00,107 INFO mapreduce.Job:  map 0% reduce 0%
+2026-04-19 16:25:22,903 INFO mapreduce.Job:  map 100% reduce 0%
+2026-04-19 16:25:47,135 INFO mapreduce.Job:  map 100% reduce 83%
+2026-04-19 16:25:48,297 INFO mapreduce.Job:  map 100% reduce 100%
+2026-04-19 16:25:52,348 INFO mapreduce.Job: Job job_1776596846487_0003 completed successfully
+2026-04-19 16:26:51,597 INFO mapreduce.Job: Counters: 54
+        File System Counters
+                FILE: Number of bytes read=1340818
+                FILE: Number of bytes written=3939878
+                FILE: Number of read operations=0
+                FILE: Number of large read operations=0
+                FILE: Number of write operations=0
+                HDFS: Number of bytes read=3094566
+                HDFS: Number of bytes written=80
+                HDFS: Number of read operations=16
+                HDFS: Number of large read operations=0
+                HDFS: Number of write operations=4
+                HDFS: Number of bytes read erasure-coded=0
+        Job Counters
+                Launched map tasks=2
+                Launched reduce tasks=2
+                Data-local map tasks=2
+                Total time spent by all maps in occupied slots (ms)=38620
+                Total time spent by all reduces in occupied slots (ms)=45297
+                Total time spent by all map tasks (ms)=38620
+                Total time spent by all reduce tasks (ms)=45297
+                Total vcore-milliseconds taken by all map tasks=38620
+                Total vcore-milliseconds taken by all reduce tasks=45297
+                Total megabyte-milliseconds taken by all map tasks=39546880
+                Total megabyte-milliseconds taken by all reduce tasks=46384128
+        Map-Reduce Framework
+                Map input records=100001
+                Map output records=100000
+                Map output bytes=1140806
+                Map output materialized bytes=1340830
+                Input split bytes=224
+                Combine input records=0
+                Combine output records=0
+                Reduce input groups=5
+                Reduce shuffle bytes=1340830
+                Reduce input records=100000
+                Reduce output records=5
+                Spilled Records=200000
+                Shuffled Maps =4
+                Failed Shuffles=0
+                Merged Map outputs=4
+                GC time elapsed (ms)=1111
+                CPU time spent (ms)=15140
+                Physical memory (bytes) snapshot=1200791552
+                Virtual memory (bytes) snapshot=10292006912
+                Total committed heap usage (bytes)=921698304
+                Peak Map Physical memory (bytes)=345493504
+                Peak Map Virtual memory (bytes)=2572197888
+                Peak Reduce Physical memory (bytes)=264605696
+                Peak Reduce Virtual memory (bytes)=2587602944
+        Shuffle Errors
+                BAD_ID=0
+                CONNECTION=0
+                IO_ERROR=0
+                WRONG_LENGTH=0
+                WRONG_MAP=0
+                WRONG_REDUCE=0
+        File Input Format Counters
+                Bytes Read=3094342
+        File Output Format Counters
+                Bytes Written=80
+2026-04-19 16:26:51,597 INFO streaming.StreamJob: Output directory: /user/hadoop/week3/output
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ hdfs dfs -ls /user/hadoop/week3/output/
+Found 3 items
+-rw-r--r--   1 abaid supergroup          0 2026-04-19 16:25 /user/hadoop/week3/output/_SUCCESS
+-rw-r--r--   1 abaid supergroup         80 2026-04-19 16:25 /user/hadoop/week3/output/part-00000
+-rw-r--r--   1 abaid supergroup          0 2026-04-19 16:25 /user/hadoop/week3/output/part-00001
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ $ hdfs dfs -cat /user/hadoop/week3/output/part-00000
+$ hdfs dfs -cat /user/hadoop/week3/output/part-00001
+
+$: command not found
+$: command not found
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ hdfs dfs -cat /user/hadoop/week3/output/part-00000
+hdfs dfs -cat /user/hadoop/week3/output/part-0000Central        257108939
+East    257999319
+North   257614352
+South   256510619
+West    256570750
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ hdfs dfs -cat /user/hadoop/week3/output/part-00001
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ echo "hadoop is powerful hadoop is scalable" > file1.txt
+echo "mapreduce enables parallel processing" > file2.txt
+echo "hadoop mapreduce is distributed" > file3.txt
+hdfs dfs -mkdir -p /user/hadoop/week3/wordcount/input
+hdfs dfs -put file1.txt file2.txt file3.txt /user/hadoop/week3/wordcount/input/
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ nano word_mapper.py
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ nano word_reducer.py
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ chmod +x word_mapper.py word_reducer.py
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ hadoop jar $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-*.jar \
+  -input /user/hadoop/week3/wordcount/input \
+  -output /user/hadoop/week3/wordcount/output \
+  -mapper word_mapper.py \
+  -reducer word_reducer.py \
+  -file word_mapper.py \
+  -file word_reducer.py
+2026-04-19 16:29:52,123 WARN streaming.StreamJob: -file option is deprecated, please use generic option -files instead.
+packageJobJar: [word_mapper.py, word_reducer.py, /tmp/hadoop-unjar4591329087463558534/] [] /tmp/streamjob5909180230197307284.jar tmpDir=null
+2026-04-19 16:29:55,774 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at localhost/127.0.0.1:8032
+2026-04-19 16:29:56,378 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at localhost/127.0.0.1:8032
+2026-04-19 16:29:56,836 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/abaid/.staging/job_1776596846487_0004
+2026-04-19 16:29:58,117 INFO mapred.FileInputFormat: Total input files to process : 3
+2026-04-19 16:30:56,816 INFO mapreduce.JobSubmitter: number of splits:3
+2026-04-19 16:30:57,453 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1776596846487_0004
+2026-04-19 16:30:57,453 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-04-19 16:30:57,863 INFO conf.Configuration: resource-types.xml not found
+2026-04-19 16:30:57,864 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-04-19 16:30:58,013 INFO impl.YarnClientImpl: Submitted application application_1776596846487_0004
+2026-04-19 16:30:58,149 INFO mapreduce.Job: The url to track the job: http://WIN-PKQH49CGNU0.localdomain:8088/proxy/application_1776596846487_0004/
+2026-04-19 16:30:58,152 INFO mapreduce.Job: Running job: job_1776596846487_0004
+2026-04-19 16:30:14,123 INFO mapreduce.Job: Job job_1776596846487_0004 running in uber mode : false
+2026-04-19 16:30:14,126 INFO mapreduce.Job:  map 0% reduce 0%
+2026-04-19 16:31:52,140 INFO mapreduce.Job:  map 22% reduce 0%
+2026-04-19 16:30:56,591 INFO mapreduce.Job:  map 100% reduce 0%
+2026-04-19 16:31:06,737 INFO mapreduce.Job:  map 100% reduce 100%
+2026-04-19 16:31:07,762 INFO mapreduce.Job: Job job_1776596846487_0004 completed successfully
+2026-04-19 16:31:08,089 INFO mapreduce.Job: Counters: 54
+        File System Counters
+                FILE: Number of bytes read=170
+                FILE: Number of bytes written=1258585
+                FILE: Number of read operations=0
+                FILE: Number of large read operations=0
+                FILE: Number of write operations=0
+                HDFS: Number of bytes read=459
+                HDFS: Number of bytes written=96
+                HDFS: Number of read operations=14
+                HDFS: Number of large read operations=0
+                HDFS: Number of write operations=2
+                HDFS: Number of bytes read erasure-coded=0
+        Job Counters
+                Launched map tasks=3
+                Launched reduce tasks=1
+                Data-local map tasks=3
+                Total time spent by all maps in occupied slots (ms)=48508
+                Total time spent by all reduces in occupied slots (ms)=7369
+                Total time spent by all map tasks (ms)=48508
+                Total time spent by all reduce tasks (ms)=7369
+                Total vcore-milliseconds taken by all map tasks=48508
+                Total vcore-milliseconds taken by all reduce tasks=7369
+                Total megabyte-milliseconds taken by all map tasks=49672192
+                Total megabyte-milliseconds taken by all reduce tasks=7545856
+        Map-Reduce Framework
+                Map input records=3
+                Map output records=14
+                Map output bytes=136
+                Map output materialized bytes=182
+                Input split bytes=351
+                Combine input records=0
+                Combine output records=0
+                Reduce input groups=9
+                Reduce shuffle bytes=182
+                Reduce input records=14
+                Reduce output records=9
+                Spilled Records=28
+                Shuffled Maps =3
+                Failed Shuffles=0
+                Merged Map outputs=3
+                GC time elapsed (ms)=1037
+                CPU time spent (ms)=12260
+                Physical memory (bytes) snapshot=1276395520
+                Virtual memory (bytes) snapshot=10286657536
+                Total committed heap usage (bytes)=1026031616
+                Peak Map Physical memory (bytes)=342740992
+                Peak Map Virtual memory (bytes)=2582208512
+                Peak Reduce Physical memory (bytes)=257585152
+                Peak Reduce Virtual memory (bytes)=2576904192
+        Shuffle Errors
+                BAD_ID=0
+                CONNECTION=0
+                IO_ERROR=0
+                WRONG_LENGTH=0
+                WRONG_MAP=0
+                WRONG_REDUCE=0
+        File Input Format Counters
+                Bytes Read=108
+        File Output Format Counters
+                Bytes Written=96
+2026-04-19 16:31:08,089 INFO streaming.StreamJob: Output directory: /user/hadoop/week3/wordcount/output
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ hdfs dfs -cat /user/hadoop/week3/wordcount/output/part-00000
+distributed     1
+enables 1
+hadoop  3
+is      3
+mapreduce       2
+parallel        1
+powerful        1
+processing      1
+scalable        1
+abaid@WIN-PKQH49CGNU0:/mnt/d/Semeser_6/PDC-LAB/LAB-3$ 

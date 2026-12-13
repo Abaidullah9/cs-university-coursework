@@ -1,0 +1,45 @@
+﻿<h1>Dashboard</h1>
+
+<button id="b1">Load all data</button>
+<table>
+
+    <thead>
+        <tr>
+            <th>Username</th>
+
+            <th>Password</th>
+        </tr>
+    </thead>
+    <tbody id="userbody">
+
+
+    </tbody>
+</table>
+
+
+
+
+
+
+<script>
+    const tableBody = document.getElementById("userbody");
+
+    // ------------------------------------------
+    // LOAD STUDENTS (GET)
+    // ------------------------------------------
+    document.getElementById("b1").addEventListener("click", async () => {
+        const response = await fetch("/Home/getusers");
+        const data = await response.json();
+
+        //tableBody.innerHTML = ""; // clear table
+       
+        data.forEach(s => {
+            tableBody.insertAdjacentHTML("beforeend", `
+                    <tr>
+                    <td>${s.uname}</td>
+                     <td>${s.upass}</td>
+                     </tr>
+                `);
+        });
+    });
+</script>

@@ -1,0 +1,185 @@
+﻿<html>
+
+
+    <head>
+    <style>
+        table {
+          font-family: arial, sans-serif;
+          border-collapse: collapse;
+          width: 100%;
+        }
+
+        td, th {
+          border: 1px solid #dddddd;
+          text-align: left;
+          padding: 8px;
+        }
+
+        tr:nth-child(even) {
+          background-color: #dddddd;
+        }
+    </style>
+
+    </head>
+
+    <body>
+
+    <button id="loadBtn">Load All Data from HBL</button>
+
+        <table>
+
+            <thead>
+                <tr>
+
+                <th>Name</th>
+
+                <th>Age</th>
+                </tr>
+            </thead>
+
+            <tbody id="tbl2_Body">
+
+
+            </tbody>
+
+        </table>
+
+
+        <script>
+
+        const tableBody = document.getElementById("tbl2_Body");
+
+        // ------------------------------------------
+        // LOAD STUDENTS (GET)
+        // ------------------------------------------
+        document.getElementById("loadBtn").addEventListener("click", async () => {
+            const response = await fetch("/login/get_our_data");
+            const data = await response.json();
+
+            //tableBody.innerHTML = ""; // clear table
+
+            data.forEach(s => {
+                tableBody.insertAdjacentHTML("beforeend", `
+                            <tr>
+                                    <td>${s.strName}</td>
+                             <td>${s.intAge}</td>
+                             </tr>
+                        `);
+            });
+        });
+        </script>
+
+
+@* 
+
+
+        <h1>My dashbord</h1>
+        <a href="/login/logout">Logout me</a>
+
+        <form >
+
+            <label>Enter Name</label>
+            <input type="text" name="n"/>
+
+        <label>Enter Age</label>
+            <input type="text" name="a"/>
+
+        <label>Enter Salary</label>
+            <input type="text" name="s"/>
+
+
+        <input type="button" onclick="add()" value="Add EMP" />
+        </form>
+
+    
+
+
+
+
+
+
+    <table id="tbl1">
+
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Edit</th>
+                <th>Delete</th>
+
+            </tr>
+        </thead>
+     
+        <tbody id="tbl1Body">
+            @{
+                foreach (var emp in Model)
+                {
+                                    <tr id="@emp.PkEmpid">
+                                        <td>@emp.StrName</td>
+                                        <td>@emp.IntAge</td>
+                                        <td><a href="/login/editemp?pkid=@emp.PkEmpid">Edit</a></td>
+
+                                        <td><button onclick="danish(@emp.PkEmpid)">Delete</button></td>
+                                    </tr>
+
+                }
+
+            }
+
+
+
+        </tbody>
+
+        
+
+      
+        
+    </table>
+
+    *@
+  
+
+    </body>
+
+
+    @* <script>
+
+
+        async function danish(pk_id)
+        {
+
+            var response = await fetch(`/Login/delete_api?pkid=${pk_id}`, 
+            { method: "Delete" });
+
+            if(response.ok)
+            {
+            var tbl_body = document.getElementById("tbl1Body");
+
+            var row = document.getElementById(pk_id);
+
+            tbl_body.removeChild(row);
+
+            }
+          
+            
+
+        }
+
+
+        function add()
+        {
+            var tbl_body = document.getElementById('tbl1Body'); // Ensure the ID is a string literal
+            tbl_body.insertAdjacentHTML('beforeend', '
+            <tr>
+            <td>ali</td>
+            <td>20</td>
+            <td>291</td>
+            <td></td>
+            </tr>');
+       
+        }
+
+
+    </script>  *@
+
+</html>

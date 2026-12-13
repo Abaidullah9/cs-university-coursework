@@ -1,0 +1,16 @@
+Cipher Cracker – Automated Key/Pattern Detection
+Objective: Implement a decryption tool that attempts to break an unknown encrypted
+message by identifying the cipher and reconstructing the original text.
+Instructions:
+1. User Input:
+o Accept an encrypted message.
+o The user does not specify the encryption method.
+2. Cipher Identification Logic:
+o Pattern Analysis:
+ If the message has repeated letter sequences → It could be
+Vigenère Cipher (frequency analysis).
+ If the message has a structured, scrambled order → It might be
+Rail Fence Cipher (test with different rail values).
+ If the message appears grid-based (blocks of characters) → It
+could be Row &amp; Column Transformation (attempt reordering rows
+and columns systematically).

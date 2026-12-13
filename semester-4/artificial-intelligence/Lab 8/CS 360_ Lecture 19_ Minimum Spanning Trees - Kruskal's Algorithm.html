@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- saved from url=(0064)https://ycpcs.github.io/cs360-spring2015/lectures/lecture19.html -->
+<html webcrx=""><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		
+		<title>CS 360: Lecture 19: Minimum Spanning Trees - Kruskal's Algorithm</title>
+		<link rel="stylesheet" href="./CS 360_ Lecture 19_ Minimum Spanning Trees - Kruskal&#39;s Algorithm_files/site.css">
+		<link rel="stylesheet" href="./CS 360_ Lecture 19_ Minimum Spanning Trees - Kruskal&#39;s Algorithm_files/syntax.css">
+	<script src="blob:https://ycpcs.github.io/df4f2cc1-d4ff-416e-a843-ffee813e37c2"></script></head>
+
+	<body>
+		<div class="pageheader">
+			<h1><a href="http://ycpcs.github.io/cs360-spring2015/">CS 360</a>: Lecture 19: Minimum Spanning Trees - Kruskal's Algorithm</h1>
+		</div>
+		<div class="content">
+		<p>Another graph problem is given a set of vertices and (weighted) edges, find a subset of edges that connects all the vertices and has minimum total weight giving a <em>minimum spanning tree</em> (MST). An example of such a problem is determining the minimum amount of copper needed to produce a common ground in an electronic circuit. There are two well known algorithms for solving MST problems - Kruskal's algorithm and Prim's algorithm.</p>
+
+<h1 id="minimum-spanning-trees">Minimum Spanning Trees</h1>
+
+<p><strong>Problem</strong></p>
+
+<p>Given a connected, undirected graph <em>G(V,E)</em> with <em>weighted edges</em> <em>w(u,v)</em>, find an <em>acyclic</em> subset of edges <em>T</em> ⊆ <em>E</em> that <em>connect</em> (or <em>span</em>) all the vertices and has minumum total weight, i.e.</p>
+
+<blockquote>
+<p><img src="./CS 360_ Lecture 19_ Minimum Spanning Trees - Kruskal&#39;s Algorithm_files/minweight.png" alt="image"></p>
+</blockquote>
+
+<p>We call <em>T</em> a <em>minimum spanning tree</em> of <em>G</em>. While the value <em>w(T)</em> is unique, the tree itself may not be.</p>
+
+<p><strong>Generic Algorithm</strong></p>
+
+<p>If <em>A</em> is a subset of an MST, then a <em>safe edge</em> is one such that</p>
+
+<blockquote>
+<p><em>A</em><sup>'</sup> = <em>A</em> ∪ (<em>u</em>,<em>v</em>)</p>
+</blockquote>
+
+<p>is also a subset of an MST.</p>
+
+<p>We can then find an MST by beginning with any vertex and adding safe edges until <em>A</em><sup>'</sup> forms a spanning tree. This tree will contain |<em>V</em>| - 1 edges and be a mininum spanning tree. Hence we simply need a way to determine safe edges.</p>
+
+<p>A <em>cut</em> is a partition of <em>V</em> into two subsets {<em>S</em>} and {<em>V-S</em>}. An edge <em>crosses</em> the cut if one vertex is in {<em>S</em>} and the other is in {<em>V-S</em>}. A set of edges <em>A</em>, <em>respects</em> a cut if none of the edges in <em>A</em> crosses the cut. A <em>light edge</em> is an edge that crosses a cut with minimum weight.</p>
+
+<p>Using these definitions, we can prove the following theorem:</p>
+
+<blockquote>
+<p>Given a connected, undirected graph <em>G(V,E)</em> with edge weights <em>w(u,v)</em></p>
+
+<p>If <em>A</em> is a subset of an MST, for any cut that respects <em>A</em> ⇒ a light edge is a safe edge for <em>A</em>. (Note the <em>converse</em> is <em>not</em> true.)</p>
+</blockquote>
+
+<p>An immediate corrolary is that if we have a forest of connected components (trees) each with a set of minimum spanning edges, then any light edge between the trees is a safe edge. Hence we can grow the MST by simply adding |<em>V</em>| - 1 light edges between subsets of the MST.</p>
+
+<h1 id="kruskal-39-s-algorithm">Kruskal's Algorithm</h1>
+
+<p>A simple way to implement the generic algorithm is to grow the MST by adding edges between trees in the forest in order of increasing weights until all trees are connected. This approach is known as <em>Kruskal's algorithm</em>.</p>
+
+<p><strong>Algorithm</strong></p>
+<div class="highlight"><pre><code class="language-text" data-lang="text">MST-KRUSKAL(G,w)
+1.  A = ∅
+2.  for each vertex v ∈ G.V
+3.     MAKE-SET(v)
+4.  sort the edges of G.E into nondecreasing order by weight w
+5.  for each edge (u,v) ∈ G.E, taken in nondecreasing order by weight
+6.     if FIND-SET(u) ≠ FIND-SET(v)
+7.        A = A ∪ {(u,v)}
+8.        UNION(u,v)
+9.  return A
+</code></pre></div>
+<p>Basically the algorithm works as follows:</p>
+
+<blockquote>
+<ol>
+<li> Make each vertex a separate tree</li>
+<li> Sort the edges in nondecreasing order</li>
+<li> Add an edge if it connects different trees and merge the trees together</li>
+</ol>
+</blockquote>
+
+<p>The run time of Kruskal's algorithm depends on the implementation of the set operations, but can be made to run in O(<em>E</em> lg <em>V</em>).</p>
+
+<p><strong>Example</strong></p>
+
+<p>Given the following undirected graph</p>
+
+<blockquote>
+<p><img src="./CS 360_ Lecture 19_ Minimum Spanning Trees - Kruskal&#39;s Algorithm_files/Kruskalexample.png" alt="image"></p>
+</blockquote>
+
+<p>We first make each vertex a separate tree and sort the edges in nondecreasing order</p>
+
+<blockquote>
+<p><img src="./CS 360_ Lecture 19_ Minimum Spanning Trees - Kruskal&#39;s Algorithm_files/Kruskalexample1.png" alt="image"></p>
+</blockquote>
+
+<p><em>Step 1</em>: Add edge (<em>u</em><sub>1</sub>,<em>u</em><sub>3</sub>) and merge <em>u</em><sub>1</sub> and <em>u</em><sub>3</sub></p>
+
+<blockquote>
+<p><img src="./CS 360_ Lecture 19_ Minimum Spanning Trees - Kruskal&#39;s Algorithm_files/Kruskalexample2.png" alt="image"></p>
+</blockquote>
+
+<p><em>Step 2</em>: Add edge (<em>u</em><sub>2</sub>,<em>u</em><sub>5</sub>) and merge <em>u</em><sub>2</sub> and <em>u</em><sub>5</sub></p>
+
+<blockquote>
+<p><img src="./CS 360_ Lecture 19_ Minimum Spanning Trees - Kruskal&#39;s Algorithm_files/Kruskalexample3.png" alt="image"></p>
+</blockquote>
+
+<p><em>Step 3</em>: Add edge (<em>u</em><sub>1</sub>,<em>u</em><sub>2</sub>) and merge the tree from step 1 with the tree from step 2</p>
+
+<blockquote>
+<p><img src="./CS 360_ Lecture 19_ Minimum Spanning Trees - Kruskal&#39;s Algorithm_files/Kruskalexample4.png" alt="image"></p>
+</blockquote>
+
+<p><em>Step 4</em>: Add edge (<em>u</em><sub>3</sub>,<em>u</em><sub>4</sub>) (note edge (<em>u</em><sub>2</sub>,<em>u</em><sub>3</sub>) does not connect separate trees) and merge <em>u</em><sub>4</sub></p>
+
+<blockquote>
+<p><img src="./CS 360_ Lecture 19_ Minimum Spanning Trees - Kruskal&#39;s Algorithm_files/Kruskalexample5.png" alt="image"></p>
+</blockquote>
+
+<p>The final edge (<em>u</em><sub>1</sub>,<em>u</em><sub>4</sub>) does not connect separate trees. Thus the final MST is</p>
+
+<blockquote>
+<p><img src="./CS 360_ Lecture 19_ Minimum Spanning Trees - Kruskal&#39;s Algorithm_files/Kruskalexample6.png" alt="image"></p>
+</blockquote>
+
+<p>with total weight 11.</p>
+
+		</div>
+
+		<div class="footer">
+			<a href="http://ycpcs.github.io/cs360-spring2015/README.html">Copyright (c) 2007-2015</a> | Unless indicated otherwise, content is freely-redistributable |
+			<a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/us/"><img alt="Creative Commons License" style="border-width:0" src="./CS 360_ Lecture 19_ Minimum Spanning Trees - Kruskal&#39;s Algorithm_files/80x15.png"></a>
+		</div>
+	
+
+<div id="veepn-guard-alert"><template shadowrootmode="open"><style>html{box-sizing:border-box;text-size-adjust:100%;word-break:normal;-moz-tab-size:4;tab-size:4}*,:before,:after{background-repeat:no-repeat;box-sizing:border-box}:before,:after{text-decoration:inherit;vertical-align:inherit}*{padding:0;margin:0}hr{overflow:visible;height:0;color:inherit;border:0;border-top:1px solid}details,main{display:block}summary{display:list-item}small{font-size:80%}[hidden]{display:none}abbr[title]{border-bottom:none;text-decoration:underline;text-decoration:underline dotted}a{background-color:transparent}a:active,a:hover{outline-width:0}code,kbd,pre,samp{font-family:monospace}pre{font-size:1em}b,strong{font-weight:bolder}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-color:inherit;text-indent:0}iframe{border-style:none}input{border-radius:0}[type=number]::-webkit-inner-spin-button,[type=number]::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;-moz-appearance:textfield;appearance:textfield;outline-offset:-2px}[type=search]::-webkit-search-decoration{-webkit-appearance:none;-moz-appearance:none;appearance:none}textarea{overflow:auto;resize:vertical}button,input,optgroup,select,textarea{font:inherit;color:inherit}optgroup{font-weight:700}button{overflow:visible}button,select{text-transform:none}button,[type=button],[type=reset],[type=submit],[role=button]{cursor:pointer}button::-moz-focus-inner,[type=button]::-moz-focus-inner,[type=reset]::-moz-focus-inner,[type=submit]::-moz-focus-inner{border-style:none;padding:0}button,html [type=button],[type=reset],[type=submit]{-webkit-appearance:button;-moz-appearance:button;appearance:button}button,input,select,textarea{background-color:transparent;border-style:none}button:-moz-focusring,[type=button]::-moz-focus-inner,[type=reset]::-moz-focus-inner,[type=submit]::-moz-focus-inner{outline:1px dotted ButtonText}select{-webkit-appearance:none;-moz-appearance:none;appearance:none}a:focus,button:focus,input:focus,select:focus,textarea:focus{outline-width:0}select::-ms-expand{display:none}select::-ms-value{color:currentcolor}legend{border:0;color:inherit;display:table;white-space:normal;max-width:100%}::-webkit-file-upload-button{-webkit-appearance:button;-moz-appearance:button;appearance:button;color:inherit;font:inherit}[disabled]{cursor:default}img{border-style:none}progress{vertical-align:baseline}[aria-busy=true]{cursor:progress}[aria-controls]{cursor:pointer}[aria-disabled=true]{cursor:default}ul,ol{list-style-type:none}figure{margin:0}.guard-popup{font-family:FigtreeVF,sans-serif;position:fixed;z-index:2147483638;top:8px;left:24px;overflow:visible;color:#222e3a;background-color:#fff;max-width:416px;width:calc(100% - 48px);border-radius:16px;box-shadow:0 4px 20px #00000040;padding:24px}.guard-popup__header{display:flex;justify-content:space-between;align-items:center;column-gap:16px;margin-bottom:24px}.guard-popup__close{display:flex;align-items:center;justify-content:center;width:24px;height:24px;opacity:.7}.guard-popup__img{line-height:0;margin-bottom:24px}.guard-popup__img img{width:100%;aspect-ratio:368/142;object-fit:cover;border-radius:12px;overflow:hidden}.guard-popup__title{font-size:24px;line-height:32px;margin-bottom:8px}.guard-popup__description{font-size:20px;line-height:28px;font-weight:500;color:#4a5764;margin-bottom:28px}.guard-popup__actions{display:flex;justify-content:flex-end;column-gap:16px}.guard-popup__btn{display:flex;align-items:center;justify-content:center;padding:8px 16px;border-radius:5px;font-size:16px;line-height:24px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(180deg,#5695fd,#1554ff)}</style></template></div><style>@font-face{font-family:FigtreeVF;src:url(chrome-extension://panammoooggmlehahpcjckcncfeffcoi/fonts/FigtreeVF.woff2) format("woff2 supports variations"),url(chrome-extension://panammoooggmlehahpcjckcncfeffcoi/fonts/FigtreeVF.woff2) format("woff2-variations");font-weight:100 1000;font-display:swap}</style><div id="veepn-breach-alert"><template shadowrootmode="open"><style>.breach-popup{font-family:FigtreeVF,sans-serif;position:fixed;z-index:2147483638;text-rendering:optimizelegibility;top:0;left:0;right:0;pointer-events:none;padding-inline:16px;height:0;overflow:visible;color:#222e3a}.breach-popup *{box-sizing:border-box}.breach-popup__inner{background-color:#de4558;width:100%;border-radius:16px;margin-inline:auto;pointer-events:all;position:relative;transition:transform .25s ease-in-out,max-width .25s ease-in-out;transform:translateY(16px);max-height:calc(100svh - 80px);display:flex;flex-direction:column}.breach-popup__header{min-height:32px;display:flex;align-items:center;justify-content:space-between;column-gap:16px;padding:4px;cursor:pointer}.breach-popup__close{cursor:pointer;background-color:transparent;border-style:none;outline:none;display:flex;align-items:center;justify-content:center;width:24px;height:24px;flex-shrink:0;opacity:.5}.breach-popup__wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease-in-out;overflow:hidden}.breach-popup__content{overflow:hidden;opacity:0;transform:translateY(-10px)}.breach-popup--minimize .breach-popup__inner{max-width:485px;transform:translateY(-100%)}.breach-popup--collapse .breach-popup__inner{max-width:485px}.breach-popup--expand .breach-popup__inner{max-width:1120px}.breach-popup--expand .breach-popup__wrap{grid-template-rows:1fr}.breach-popup--expand .breach-popup__content{opacity:1;transform:translateY(0);transition:transform .25s ease-in-out,opacity .25s ease-in-out;transition-delay:.15s}.breach-popup--expand .breach-popup__header{cursor:default}.breach-info{padding:2px;height:100%}.breach-info__inner{padding:22px 22px 0;background-color:#fff;border-bottom-left-radius:15px;border-bottom-right-radius:15px;height:100%;overflow:auto}.breach-info__alert{font-size:24px;line-height:32px;font-weight:700;margin:0}.breach-info__list{margin-top:24px;display:flex;flex-wrap:wrap;gap:24px}@media only screen and (width >= 992px){.breach-info__list{flex-wrap:nowrap}}.breach-info__item{width:100%}.breach-info__item:nth-child(2){max-width:320px}.breach-info__item:nth-child(3){max-width:200px}.breach-info__title{font-size:18px;font-weight:700;line-height:32px;letter-spacing:-.1px;color:#de4558;margin-top:0;margin-bottom:4px}.breach-info__description{font-size:16px;line-height:28px;letter-spacing:-.1px}.breach-info__description ul{margin:0}.breach-info__actions{display:flex;justify-content:center;padding-top:32px;padding-bottom:22px;background-color:#fff;position:sticky;bottom:0}.breach-info__btn{cursor:pointer;border-style:none;outline:none;display:inline-flex;align-items:center;height:48px;padding-inline:20px;border-radius:12px;text-align:center;font-size:16px;font-weight:700;line-height:28px;letter-spacing:-.1px;color:#fff;background-color:#ff6400}.button-expand{position:absolute;bottom:0;left:50%;transform:translate(-50%,100%);z-index:1}.button-expand__pointer{cursor:pointer}.button-expand__alert{pointer-events:none;transition:opacity .25s ease-in-out}.button-expand__arrow{pointer-events:none;transition:transform .25s ease-in-out,opacity .25s ease-in-out;transform-origin:center}.button-expand--minimize .button-expand__arrow,.button-expand--collapse .button-expand__alert,.button-expand--expand .button-expand__alert{opacity:0}.button-expand--expand .button-expand__arrow{transform:rotate(180deg)}.header-collapse{display:flex;align-items:center;flex-wrap:wrap;column-gap:4px;padding-left:8px;font-size:14px;line-height:20px;letter-spacing:-.1px;color:#fff}.header-expand{display:flex;align-items:center;flex-wrap:wrap;column-gap:4px;padding-left:20px;font-size:14px;font-weight:500;line-height:20px;letter-spacing:-.1px;color:#fff}</style></template></div><style>@font-face{font-family:FigtreeVF;src:url(chrome-extension://panammoooggmlehahpcjckcncfeffcoi/fonts/FigtreeVF.woff2) format("woff2 supports variations"),url(chrome-extension://panammoooggmlehahpcjckcncfeffcoi/fonts/FigtreeVF.woff2) format("woff2-variations");font-weight:100 1000;font-display:swap}</style></body></html>

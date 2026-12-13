@@ -1,0 +1,15 @@
+﻿<form method="post" action="/login/edit">
+
+    <input type="text" hidden name="pkid" value="@Model.PkEmpid" />
+    <label>Enter Name</label>
+    <input type="text" name="n" value="@Model.StrName" />
+
+    <label>Enter Age</label>
+    <input type="text" name="a" value="@Model.IntAge" />
+
+    <label>Enter Salary</label>
+    <input type="text" name="s" value="@Model.FltSalary" />
+
+
+    <input type="submit" value="Edit EMP" />
+</form>
