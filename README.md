@@ -2,7 +2,7 @@
 
 A curated archive of hands-on laboratory implementations, systems programming exercises, and course assignments completed across **Semesters 3–6** of the B.Sc. Computer Science program at UET KSK.
 
-> **Note:** Large binary artifacts, compiled executables, datasets, and standalone capstone projects (which live in dedicated repositories such as [`mini-compiler-cpp`](https://github.com/Abaidullah9/Mini-Compiler) and [`distributed-matrix-multiplication-grpc`](https://github.com/Abaidullah9/distributed-matrix-multiplication-grpc)) are kept separate so this repository stays lightweight and easy to browse.
+> **Note:** Large binary artifacts, compiled executables, datasets, and standalone capstone projects (which live in dedicated repositories such as [`mini-compiler-cpp`](https://github.com/Abaidullah9/mini-compiler-cpp) and [`distributed-matrix-multiplication-grpc`](https://github.com/Abaidullah9/distributed-matrix-multiplication-grpc)) are kept separate so this repository stays lightweight and easy to browse.
 
 ---
 
